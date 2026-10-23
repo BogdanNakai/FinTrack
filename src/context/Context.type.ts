@@ -50,7 +50,11 @@ export interface IBudgetContext {
 
 export interface IGoalContext {
   goals: IGoalForm[];
-  goalsTransactionAmount: IGoalForm[];
+  goalsResult: IGoalForm[];
+  timePeriod: string;
+  setTimePeriod: (isOpen: string) => void;
+  goalStatus: string;
+  setGoalStatus: (isOpen: string) => void;
 }
 
 export type ContextProviderProps = {

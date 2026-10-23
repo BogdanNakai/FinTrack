@@ -15,13 +15,13 @@ import { useContext, useState } from "react";
 import FilterSelect from "@/components/form/FilterSelect";
 import ModalDeleteTransactions from "@/components/modal/ModalDeleteTransaction";
 import Message from "@/components/message/Message";
+import { GoalContext } from "@/context/GoalContext/useGoalsContext";
 
 const GoalsPage = () => {
   const { openModal, openModalMessageDelete, openModalMessageSuccess } =
     useContext(ModalContext);
-  const [timePeriod, setTimePeriod] = useState("");
-  const [goalStatus, setGoalStatus] = useState("");
-
+  const { timePeriod, setTimePeriod, goalStatus, setGoalStatus } = useContext(GoalContext);
+  
   return (
     <>
       <Header active="goals" />

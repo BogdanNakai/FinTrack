@@ -23,7 +23,7 @@ const ModalAddGoal = () => {
     blockScroll,
     openModalChanges,
   } = useContext(ModalContext);
-  const { goalsTransactionAmount } = useContext(GoalContext);
+  const { goalsResult } = useContext(GoalContext);
   const {
     register,
     control,
@@ -33,14 +33,10 @@ const ModalAddGoal = () => {
     reset,
   } = useForm<IGoalForm>();
   const { addGoal, editGoal } = useActions();
-  const itemGoalChenge = goalsTransactionAmount.filter(
-    (e) => e.idRecord === idRecord,
-  )[0];
+  const itemGoalChenge = goalsResult.filter((e) => e.idRecord === idRecord)[0];
 
   const onSubmit: TOnSubmitFormGoal = (data) => {
-    const duplicate = goalsTransactionAmount.find(
-      (e) => e.category === data.category,
-    );
+    const duplicate = goalsResult.find((e) => e.category === data.category);
 
     if (openModalChanges) {
       if (!itemGoalChenge) return;
@@ -56,13 +52,13 @@ const ModalAddGoal = () => {
       data.idRecord = itemGoalChenge.idRecord;
       editGoal(data);
     } else {
-       if (duplicate) {
-         setError("category", {
-           type: "setValueAs",
-           message: "2",
-         });
-         return;
-       }
+      if (duplicate) {
+        setError("category", {
+          type: "setValueAs",
+          message: "2",
+        });
+        return;
+      }
       data.idUser = getStorage(STORAGE_KEYS.ACTIVE_USER_ID, "");
       data.savedAmount;
       data.idRecord = `goals_${Date.now()}`;

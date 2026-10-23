@@ -5,7 +5,7 @@ import { GoalContext } from "@/context/GoalContext/useGoalsContext";
 import dayjs from "dayjs";
 
 const GoalCard = () => {
-  const { goalsTransactionAmount } = useContext(GoalContext);
+  const { goalsResult } = useContext(GoalContext);  
   const [activeCardId, setActiveCardId] = useState(null);
   const toggleCard = (id) => {
     setActiveCardId(activeCardId === id ? null : id);
@@ -13,7 +13,7 @@ const GoalCard = () => {
 
   return (
     <>
-      {goalsTransactionAmount.map((goal, index) => {
+      {goalsResult.map((goal, index) => {
         const percent = goal.targetAmount
           ? Math.round((goal.savedAmount / goal.targetAmount) * 100)
           : 0;
@@ -39,7 +39,7 @@ const GoalCard = () => {
                 minimumFractionDigits: 0,
               })}{" "}
               Target |{" "}
-              {goal.savedAmount.toLocaleString("en-US", {
+               {goal.savedAmount.toLocaleString("en-US", {
                 minimumFractionDigits: 0,
               })}{" "}
               Saved
