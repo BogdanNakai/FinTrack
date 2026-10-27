@@ -80,10 +80,12 @@ const BudgetPage = () => {
         </FilterField>
       </FilterBar>
 
-      <div className="grid grid-cols-1 gap-4 pb-8 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 pb-8 sm:gap-4 xl:grid-cols-3">
         <BudgetCard title="Total Budget" type="budget" />
         <BudgetCard title="Total Spent" type="spent" />
-        <BudgetCard title="Remaining" type="remaining" />
+        <div className="col-span-2 xl:col-span-1">
+          <BudgetCard title="Remaining" type="remaining" />
+        </div>
       </div>
 
       {!hasBudgets ? (
@@ -97,9 +99,9 @@ const BudgetPage = () => {
         />
       ) : (
         <>
-          <div className="card hidden w-full overflow-hidden sm:block">
+          <div className="card hidden w-full overflow-hidden lg:block">
             <div className="w-full overflow-x-auto">
-              <div className="min-w-[768px]">
+              <div className="min-w-[880px]">
                 <TableBudget budgets={pageItems} />
               </div>
             </div>

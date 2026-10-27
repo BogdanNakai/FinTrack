@@ -10,10 +10,10 @@ export const FilterField = ({
 }: {
   children: ReactNode;
   className?: string;
-}) => <div className={`w-full sm:w-56 ${className}`}>{children}</div>;
+}) => <div className={`w-full sm:w-auto sm:flex-1 sm:max-w-80 ${className}`}>{children}</div>;
 
 const FilterBar = ({ children }: IFilterBarProps) => (
-  <div className="flex flex-col gap-3 pb-6 sm:flex-row sm:flex-wrap">
+  <div className="flex flex-col gap-3 pb-6 sm:flex-row sm:flex-wrap sm:items-start">
     {children}
   </div>
 );

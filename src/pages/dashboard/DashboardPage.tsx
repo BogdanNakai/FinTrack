@@ -63,19 +63,19 @@ const DashboardPage = () => {
         }
       />
 
-      <div className="grid grid-cols-1 gap-4 pb-8 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 pb-8 sm:gap-4 xl:grid-cols-4">
         <DashboardCard
-          title="Total Balance"
+          title="Monthly Balance"
           balanse={totals.balance}
           growth={getPercentChange(totals.balance, previousTotals.balance)}
         />
         <DashboardCard
-          title="Total Income"
+          title="Monthly Income"
           balanse={totals.income}
           growth={getPercentChange(totals.income, previousTotals.income)}
         />
         <DashboardCard
-          title="Total Expense"
+          title="Monthly Expenses"
           balanse={totals.expense}
           growth={getPercentChange(totals.expense, previousTotals.expense)}
           positiveIsGood={false}
@@ -99,7 +99,7 @@ const DashboardPage = () => {
             {
               data: monthlySeries.income,
               label: "Income",
-              color: "#00B894",
+              color: "#00A383",
             },
             {
               data: monthlySeries.expense,

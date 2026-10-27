@@ -113,14 +113,9 @@ const TransactionsPage = () => {
         />
       ) : (
         <>
-          <div className="card hidden w-full overflow-hidden sm:block">
-            <div
-              className="w-full overflow-x-auto"
-              tabIndex={0}
-              role="region"
-              aria-label="Transactions table, scroll horizontally to see all columns"
-            >
-              <div className="min-w-[768px]">
+          <div className="card hidden w-full overflow-hidden lg:block">
+            <div className="w-full overflow-x-auto">
+              <div className="min-w-[800px]">
                 <TableTransaction
                   transactions={pageItems}
                   currentPage={currentPage}
@@ -128,9 +123,6 @@ const TransactionsPage = () => {
               </div>
             </div>
           </div>
-          <p className="hidden pt-2 text-xs text-muted sm:block md:hidden">
-            Swipe horizontally to see all columns.
-          </p>
           <TransactionCardList transactions={pageItems} />
           <div className="pt-4">
             <ButtonsActionsList

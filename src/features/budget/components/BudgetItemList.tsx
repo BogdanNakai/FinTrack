@@ -12,7 +12,7 @@ const BudgetItemList = ({ budgets }: IBudgetItemListProps) => {
   const moneyFormatter = useMoneyFormatter();
 
   return (
-    <ul className="grid gap-3 sm:hidden">
+    <ul className="grid gap-3 sm:grid-cols-2 lg:hidden">
       {budgets.map((budget) => {
         const spent = budget.budgetSpent ?? 0;
         const remaining = budget.budgetLimit - spent;
@@ -36,7 +36,7 @@ const BudgetItemList = ({ budgets }: IBudgetItemListProps) => {
                 >
                   {moneyFormatter.format(remaining)}
                 </p>
-                <p className="text-[11px] text-muted">remaining</p>
+                <p className="text-xs text-muted">remaining</p>
               </div>
             </div>
 

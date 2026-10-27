@@ -14,37 +14,37 @@ const TableBudget = ({ budgets }: ITableBudgetProps) => {
       >
         <div
           role="columnheader"
-          className="flex-[0_1_18%] text-sm font-medium"
+          className="w-[170px] shrink-0 text-sm font-medium"
         >
           Category
         </div>
         <div
           role="columnheader"
-          className="flex-[0_1_13.3%] text-right text-sm font-medium"
+          className="w-[110px] shrink-0 text-right text-sm font-medium"
         >
           Limit
         </div>
         <div
           role="columnheader"
-          className="flex-[0_1_13.3%] text-right text-sm font-medium"
+          className="w-[110px] shrink-0 text-right text-sm font-medium"
         >
           Spent
         </div>
         <div
           role="columnheader"
-          className="flex-[0_1_13.3%] text-right text-sm font-medium"
+          className="w-[110px] shrink-0 text-right text-sm font-medium"
         >
           Remaining
         </div>
         <div
           role="columnheader"
-          className="flex-[0_1_25%] text-center text-sm font-medium"
+          className="min-w-0 flex-1 text-center text-sm font-medium"
         >
           Progress
         </div>
         <div
           role="columnheader"
-          className="flex-[0_1_8.3%] text-center text-sm font-medium"
+          className="w-[104px] shrink-0 text-center text-sm font-medium"
         >
           Actions
         </div>

@@ -18,37 +18,37 @@ const TableTransaction = ({
       >
         <div
           role="columnheader"
-          className="flex-[0_1_10%] text-sm font-medium"
+          className="w-[104px] shrink-0 text-sm font-medium"
         >
           Date
         </div>
         <div
           role="columnheader"
-          className="flex-[0_1_18.3%] text-sm font-medium"
+          className="w-[150px] shrink-0 text-sm font-medium"
         >
           Category
         </div>
         <div
           role="columnheader"
-          className="flex-[0_1_24.5%] text-sm font-medium"
+          className="min-w-0 flex-1 text-sm font-medium"
         >
           Description
         </div>
         <div
           role="columnheader"
-          className="flex-[0_1_11.6%] text-right text-sm font-medium"
+          className="w-[110px] shrink-0 text-right text-sm font-medium"
         >
           Amount
         </div>
         <div
           role="columnheader"
-          className="flex-[0_1_8.3%] text-center text-sm font-medium"
+          className="w-[96px] shrink-0 text-center text-sm font-medium"
         >
           Type
         </div>
         <div
           role="columnheader"
-          className="flex-[0_1_8.3%] text-center text-sm font-medium"
+          className="w-[104px] shrink-0 text-center text-sm font-medium"
         >
           Actions
         </div>

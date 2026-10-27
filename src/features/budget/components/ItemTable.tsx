@@ -25,33 +25,36 @@ const ItemTable = ({ budgets }: IItemTableProps) => {
             role="row"
             className="flex min-h-14 items-center gap-4 border-b border-line px-4 text-ink transition-colors last:border-b-0 hover:bg-[#f8fafc]"
           >
-            <div role="cell" className="flex-[0_1_18%] min-w-0 text-sm">
+            <div role="cell" className="w-[170px] shrink-0 min-w-0 text-sm">
               <ElementTitleCategory category={budget.category} />
             </div>
             <div
               role="cell"
-              className="flex-[0_1_13.3%] text-right text-sm tabular-nums"
+              className="w-[110px] shrink-0 text-right text-sm tabular-nums"
             >
               {moneyFormatter.format(budget.budgetLimit)}
             </div>
             <div
               role="cell"
-              className="flex-[0_1_13.3%] text-right text-sm tabular-nums"
+              className="w-[110px] shrink-0 text-right text-sm tabular-nums"
             >
               {moneyFormatter.format(spent)}
             </div>
             <div
               role="cell"
-              className={`flex-[0_1_13.3%] text-right text-sm font-medium tabular-nums ${
+              className={`w-[110px] shrink-0 text-right text-sm font-medium tabular-nums ${
                 remaining < 0 ? "text-[#b91c1c]" : "text-ink"
               }`}
             >
               {moneyFormatter.format(remaining)}
             </div>
-            <div role="cell" className="flex-[0_1_25%]">
+            <div role="cell" className="min-w-0 flex-1">
               <ProgressLine parsent={percent} />
             </div>
-            <div role="cell" className="flex flex-[0_1_8.3%] justify-center">
+            <div
+              role="cell"
+              className="flex w-[104px] shrink-0 justify-center"
+            >
               <ButtonActions idRecord={budget.idRecord} entity="budget" />
             </div>
           </div>

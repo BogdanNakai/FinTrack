@@ -42,7 +42,7 @@ const DashboardCard = ({
           />
         )}
       </div>
-      {hint ? <p className="text-[11px] text-muted">{hint}</p> : null}
+      {hint ? <p className="text-xs text-muted">{hint}</p> : null}
     </div>
   );
 };

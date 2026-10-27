@@ -33,7 +33,10 @@ const ItemTableRecent = ({ transactions }: IItemTableRecentProps) => {
             >
               {transaction.category}
             </p>
-            <p role="cell" className="flex-[0_0_24%] text-sm text-muted">
+            <p
+              role="cell"
+              className="flex-[0_0_24%] text-sm text-muted tabular-nums"
+            >
               {dayjs(transaction.date).format("D MMM YYYY")}
             </p>
             <p

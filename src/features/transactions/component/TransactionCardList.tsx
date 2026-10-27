@@ -12,7 +12,7 @@ const TransactionCardList = ({ transactions }: ITransactionCardListProps) => {
   const moneyFormatter = useMoneyFormatter();
 
   return (
-    <ul className="grid gap-3 sm:hidden">
+    <ul className="grid gap-3 sm:grid-cols-2 lg:hidden">
       {transactions.map((transaction) => {
         const isExpense = transaction.type === "Expense";
 
@@ -43,11 +43,11 @@ const TransactionCardList = ({ transactions }: ITransactionCardListProps) => {
               </p>
             </div>
             <div className="mt-3 flex items-center justify-between gap-2 border-t border-line pt-3">
-              <span className="text-xs text-muted">
+              <span className="text-xs text-muted tabular-nums">
                 {dayjs(transaction.date).format("D MMM YYYY")}
               </span>
               <span
-                className={`inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-medium ${
+                className={`inline-flex h-6 items-center rounded-full px-2.5 text-xs font-medium ${
                   isExpense
                     ? "bg-[#fdecec] text-[#b91c1c]"
                     : "bg-[#e6f9ec] text-[#047857]"
