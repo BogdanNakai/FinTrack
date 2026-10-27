@@ -64,7 +64,7 @@ const InputPassword = <T extends FieldValues>({
   });
 
   return (
-    <>
+    <div className="grid gap-1">
       <FormControl sx={{ width: "100%" }} variant="outlined">
         <TextField
           fullWidth
@@ -140,8 +140,10 @@ const InputPassword = <T extends FieldValues>({
           }}
         />
       </FormControl>
-      <span className="text-xs text-[#b91c1c]">{errors?.message}</span>
-    </>
+      {errors?.message ? (
+        <span className="text-xs text-[#b91c1c]">{errors.message}</span>
+      ) : null}
+    </div>
   );
 };
 

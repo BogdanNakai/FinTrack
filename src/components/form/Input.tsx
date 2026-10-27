@@ -25,7 +25,7 @@ const Input = <T extends FieldValues>({
   });
 
   return (
-    <>
+    <div className="grid gap-1">
       <TextField
         label={placeholder}
         id={`${name}-input`}
@@ -60,8 +60,10 @@ const Input = <T extends FieldValues>({
           },
         }}
       />
-      <span className="text-xs text-[#b91c1c]">{errors?.message}</span>
-    </>
+      {errors?.message ? (
+        <span className="text-xs text-[#b91c1c]">{errors.message}</span>
+      ) : null}
+    </div>
   );
 };
 
