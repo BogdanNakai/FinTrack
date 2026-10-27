@@ -1,26 +1,56 @@
+import type { IBudgetForm } from "@/types/budget.type";
 import ItemTable from "./ItemTable";
 
-const TableBudget = () => {
+interface ITableBudgetProps {
+  budgets: IBudgetForm[];
+}
+
+const TableBudget = ({ budgets }: ITableBudgetProps) => {
   return (
-    <>
-      <div className="max-w-full">
-        <div className="bg-[#E6E6E6] text-[#64748B] flex items-center gap-[16px] max-h-[56px] h-[56px] px-[10px]">
-          <div className="text-[14px] font-medium flex-[0_1_18%]">Category</div>
-          <div className="text-[14px] font-medium flex-[0_1_13.3%]">Limit</div>
-          <div className="text-[14px] font-medium flex-[0_1_13.3%]">Spent</div>
-          <div className="text-[14px] font-medium flex-[0_1_13.3%]">
-            Remaining
-          </div>
-          <div className="text-[14px] font-medium flex-[0_1_25%] text-center">
-            Progress
-          </div>
-          <div className="text-[14px] font-medium flex-[0_1_8.3%] text-center">
-            Actions
-          </div>
+    <div role="table" aria-label="Budgets" className="max-w-full">
+      <div
+        role="row"
+        className="flex h-14 items-center gap-4 border-b border-line bg-[#f1f5f9] px-4 text-muted"
+      >
+        <div
+          role="columnheader"
+          className="flex-[0_1_18%] text-sm font-medium"
+        >
+          Category
         </div>
-        <ItemTable />
+        <div
+          role="columnheader"
+          className="flex-[0_1_13.3%] text-right text-sm font-medium"
+        >
+          Limit
+        </div>
+        <div
+          role="columnheader"
+          className="flex-[0_1_13.3%] text-right text-sm font-medium"
+        >
+          Spent
+        </div>
+        <div
+          role="columnheader"
+          className="flex-[0_1_13.3%] text-right text-sm font-medium"
+        >
+          Remaining
+        </div>
+        <div
+          role="columnheader"
+          className="flex-[0_1_25%] text-center text-sm font-medium"
+        >
+          Progress
+        </div>
+        <div
+          role="columnheader"
+          className="flex-[0_1_8.3%] text-center text-sm font-medium"
+        >
+          Actions
+        </div>
       </div>
-    </>
+      <ItemTable budgets={budgets} />
+    </div>
   );
 };
 

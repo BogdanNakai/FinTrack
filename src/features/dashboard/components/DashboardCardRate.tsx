@@ -2,40 +2,46 @@ import trendUpp from "@/assets/icon_trendUpp.svg";
 import trendDown from "@/assets/icon_trendDown.svg";
 import type { IDashboardCard } from "./DashboardCard.type";
 
-const DashboardCardRate = ({ title, balanse, growth }: IDashboardCard) => {
+const DashboardCardRate = ({
+  title,
+  balanse,
+  growth,
+  positiveIsGood = true,
+  hint,
+}: IDashboardCard) => {
+  const isNeutral = growth === 0;
+  const isPositive = growth > 0;
+  const isGood = positiveIsGood ? isPositive : !isPositive;
+
   return (
-    <>
-      <div
-        className="flex flex-col justify-start items-start flex-[0_1_150px] sm:flex-[0_1_150px] lg:flex-[0_1_260px] min-w-[150px] md:min-w-[190px] w-full  relative overflow-hidden gap-2 p-2.5 md:p-4 rounded-xl bg-white"
-        style={{ boxShadow: "0px 6px 18px 0 rgba(2,6,23,0.06)" }}
-      >
-        <p className="flex-grow-0 flex-shrink-0 text-[10px] md:text-xs text-left text-slate-500">
-          {title}
+    <div className="flex h-full w-full flex-col gap-2 rounded-2xl bg-white p-4 shadow-card md:p-5">
+      <p className="text-xs font-medium text-muted">{title}</p>
+      <p className="text-2xl font-semibold tracking-tight text-ink tabular-nums md:text-[28px]">
+        {balanse}%
+      </p>
+      <div className="mt-auto flex items-center gap-2">
+        <p
+          className={`text-xs ${
+            isNeutral
+              ? "text-muted"
+              : isGood
+                ? "text-[#047857]"
+                : "text-[#b91c1c]"
+          }`}
+        >
+          {isNeutral ? "No change" : `${Math.abs(growth)}%`} vs last month
         </p>
-        <p className="flex-grow-0 flex-shrink-0 text-[22px] md:text-[28px]  font-medium text-left text-slate-800">
-          {balanse}%
-        </p>
-
-        <div className="flex justify-center items-center flex-grow-0 flex-shrink-1 relative gap-2">
-          {growth > 0 ? (
-            <>
-              <p className="flex-grow-0 flex-shrink-1 text-[8px] max-[450px]:text-[10px] md:text-xs text-left text-green-500 wrap-break-word">
-                {growth}% improvement
-              </p>
-              <img src={trendUpp} alt="Image" />
-            </>
-          ) : (
-            <>
-              <p className="flex-grow-0 flex-shrink-1 text-[8px] max-[450px]:text-[10px] md:text-xs text-left text-red-500 wrap-break-word">
-                {growth}% deterioration
-              </p>
-
-              <img src={trendDown} alt="Image" />
-            </>
-          )}
-        </div>
+        {isNeutral ? null : (
+          <img
+            src={isPositive ? trendUpp : trendDown}
+            alt=""
+            aria-hidden="true"
+            className="h-3 w-3"
+          />
+        )}
       </div>
-    </>
+      {hint ? <p className="text-[11px] text-muted">{hint}</p> : null}
+    </div>
   );
 };
 

@@ -1,66 +1,209 @@
-import "./ProfileSettingsCard.scss";
 import ButtonPrimary from "@/components/buttons/ButtonPrimary";
 import ButtonRemove from "@/components/buttons/ButtonRemove";
 import ButtonLogout from "@/components/buttons/ButtonLogout";
+import ButtonCancel from "@/components/buttons/ButtonCancel";
+import ButtonChanges from "@/components/buttons/ButtonChanges";
+import Modal from "@/components/modal/Modal";
+import { currencyOptions } from "@/constants/app";
+import { ModalContext } from "@/context/ModalContext/useModalContext";
+import { useActions } from "@/hooks/useActions";
+import { getActiveUser } from "@/services/auth";
+import {
+  getPreferences,
+  savePreferences,
+} from "@/services/preferences";
+import { exportUserDataJson } from "@/utils/export";
+import type { IUserPreferences } from "@/types/user.types";
+import { useAppSelector } from "@/app/hooks";
+import { useContext, useState } from "react";
+
+const preferenceLabels: Array<{
+  key: keyof Pick<IUserPreferences, "budgetAlerts" | "goalReminders">;
+  label: string;
+  description: string;
+}> = [
+  {
+    key: "budgetAlerts",
+    label: "Budget limit alerts",
+    description: "Warn me when spending exceeds a category limit.",
+  },
+  {
+    key: "goalReminders",
+    label: "Goal reminders",
+    description: "Show completed goals and goals due within a week.",
+  },
+];
 
 const ProfileSettingsCard = () => {
+  const user = getActiveUser();
+  const { showNotification } = useContext(ModalContext);
+  const { clearUserTransactions, clearUserBudgets, clearUserGoals } =
+    useActions();
+  const transactions = useAppSelector((state) => state.transactions.transactions);
+  const budgets = useAppSelector((state) => state.budgets.budgets);
+  const goals = useAppSelector((state) => state.goals.goals);
+
+  const [preferences, setPreferences] = useState<IUserPreferences>(() =>
+    user ? getPreferences(user.id) : getPreferences(""),
+  );
+  const [isClearOpen, setIsClearOpen] = useState(false);
+
+  const userTransactions = user
+    ? transactions.filter((transaction) => transaction.idUser === user.id)
+    : [];
+  const userBudgets = user
+    ? budgets.filter((budget) => budget.idUser === user.id)
+    : [];
+  const userGoals = user ? goals.filter((goal) => goal.idUser === user.id) : [];
+
+  if (!user) return null;
+
+  const updatePreferences = (next: IUserPreferences) => {
+    setPreferences(next);
+    savePreferences(user.id, next);
+  };
+
+  const togglePreference = (key: (typeof preferenceLabels)[number]["key"]) => {
+    updatePreferences({ ...preferences, [key]: !preferences[key] });
+  };
+
+  const handleExport = () => {
+    exportUserDataJson({
+      user: { id: user.id, name: user.name, email: user.email },
+      transactions: userTransactions,
+      budgets: userBudgets,
+      goals: userGoals,
+      preferences,
+    });
+    showNotification("success", "Your data has been exported.");
+  };
+
+  const handleClearData = () => {
+    clearUserTransactions(user.id);
+    clearUserBudgets(user.id);
+    clearUserGoals(user.id);
+    setIsClearOpen(false);
+    showNotification("success", "Your financial data has been cleared.");
+  };
+
+  const recordSummary = `${userTransactions.length} transaction${
+    userTransactions.length === 1 ? "" : "s"
+  }, ${userBudgets.length} budget${
+    userBudgets.length === 1 ? "" : "s"
+  } and ${userGoals.length} goal${userGoals.length === 1 ? "" : "s"}`;
+
   return (
     <>
-      <div className="py-[20px] px-[10px] flex flex-col items-center w-full min-w-[280px] max-w-[600px] bg-[#fff] shadow-[0_6px_18px_0_rgba(2,6,23,0.1)] rounded-[12px]">
-        <div className="pb-[24px] grid gap-[24px] max-w-[340px] w-full">
-          <div className="flex items-start w-full gap-[10px]  max-w-[340px] justify-between">
-            <p className="flex-[0_1_50%] text-[12px] text-[#1E293B] whitespace-nowrap tracking-[0.02em]">
-              Preferred Currency:
-            </p>
-            <p className="flex-[0_1_50%] text-[12px] text-[#1E293B] whitespace-nowrap tracking-[0.02em]">
-              INR (₹)
-            </p>
+      <div className="card w-full max-w-[600px] p-5 md:p-6">
+        <h2 className="text-lg font-semibold tracking-tight text-ink">
+          Preferences
+        </h2>
+        <p className="mt-1 text-sm text-muted">
+          Applies to your account on this device.
+        </p>
+
+        <div className="grid gap-5 pt-5">
+          <div className="grid gap-1.5">
+            <label
+              htmlFor="preferred-currency"
+              className="text-sm font-medium text-ink"
+            >
+              Preferred currency
+            </label>
+            <select
+              id="preferred-currency"
+              value={preferences.currency}
+              onChange={(event) =>
+                updatePreferences({
+                  ...preferences,
+                  currency: event.target.value as IUserPreferences["currency"],
+                })
+              }
+              className="min-h-11 rounded-lg border border-line bg-white px-3 text-sm text-ink transition hover:border-brand focus:outline-none focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/30"
+            >
+              {currencyOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
           </div>
-          <div className="flex items-start gap-2.5  w-full max-w-85 justify-between">
-            <p className="flex-[0_1_50%] whitespace-nowrap text-[12px] text-[#1E293B] tracking-[0.02em]">
-              Language:
-            </p>
-            <p className="flex-[0_1_50%] text-[12px] whitespace-nowrap text-[#1E293B] tracking-[0.02em]">
-              English (EN)
-            </p>
-          </div>
-          <div className="flex items-start gap-2.5  w-full max-w-85 justify-between">
-            <p className="flex-[0_1_50%] whitespace-nowrap text-[12px] text-[#1E293B] tracking-[0.02em]">
-              Monthly Start Date:
-            </p>
-            <p className="flex-[0_1_50%] text-[12px] whitespace-nowrap text-[#1E293B] tracking-[0.02em]">
-              1st of every month
-            </p>
-          </div>
-          <div className="flex items-start md:flex-nowrap flex-wrap gap-2.5  w-full max-w-85 justify-between">
-            <p className="flex-[0_1_50%] whitespace-nowrap text-[12px] text-[#1E293B] tracking-[0.02em]">
-              Notifications Preferences:
-            </p>
-            <ul className="text-[12px] whitespace-nowrap text-[#1E293B] tracking-[0.02em] grid gap-2 md:pt-5.75">
-              <label className="flex items-center gap-2.5 custom-chekbox">
-                <input type="checkbox" className="custom-chekbox__input" />
-                <span className="custom-chekbox__fake-checkbox"></span>
-                Budget Limit Alerts
+
+          <fieldset className="grid gap-2">
+            <legend className="pb-1 text-sm font-medium text-ink">
+              Notifications
+            </legend>
+            {preferenceLabels.map((item) => (
+              <label
+                key={item.key}
+                className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-line px-3 py-2.5 transition hover:border-brand/50 hover:bg-[#f8fafc]"
+              >
+                <input
+                  type="checkbox"
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-brand"
+                  checked={preferences[item.key]}
+                  onChange={() => togglePreference(item.key)}
+                />
+                <span>
+                  <span className="block text-sm text-ink">{item.label}</span>
+                  <span className="block text-xs text-muted">
+                    {item.description}
+                  </span>
+                </span>
               </label>
-              <label className="flex items-center gap-2.5 custom-chekbox">
-                <input type="checkbox" className="custom-chekbox__input" />
-                <span className="custom-chekbox__fake-checkbox"></span>
-                Goal Reminders
-              </label>
-              <label className="flex items-center gap-2.5 custom-chekbox">
-                <input type="checkbox" className="custom-chekbox__input" />
-                <span className="custom-chekbox__fake-checkbox"></span>
-                Weekly Summary Emails
-              </label>
-            </ul>
-          </div>
+            ))}
+          </fieldset>
         </div>
-        <div className="flex gap-[12px] flex-wrap justify-center items-center">
-          <ButtonPrimary type="button" textButton="Export Data" />
-          <ButtonRemove type="button" textButton="Clear All Data" />
+
+        <hr className="my-6 border-line" />
+
+        <h2 className="text-lg font-semibold tracking-tight text-ink">
+          Data & account
+        </h2>
+        <p className="mt-1 text-sm text-muted">
+          Your records are stored only in this browser. Export a backup before
+          clearing them.
+        </p>
+
+        <div className="flex flex-wrap items-center gap-3 pt-4">
+          <ButtonPrimary
+            type="button"
+            textButton="Export Data"
+            onClick={handleExport}
+          />
+          <ButtonRemove
+            type="button"
+            textButton="Clear My Data"
+            onClick={() => setIsClearOpen(true)}
+          />
           <ButtonLogout textButton="Log Out" />
         </div>
       </div>
+
+      {isClearOpen ? (
+        <Modal
+          title="Clear your data?"
+          onClose={() => setIsClearOpen(false)}
+          widthClass="max-w-[520px]"
+        >
+          <p className="pb-5 text-center text-sm leading-relaxed text-muted">
+            This permanently deletes {recordSummary} for{" "}
+            <span className="font-medium text-ink">{user.name}</span>. Your
+            profile and preferences stay intact.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <ButtonCancel
+              textButton="Cancel"
+              onClick={() => setIsClearOpen(false)}
+            />
+            <ButtonChanges
+              textButton="Export First"
+              onClick={handleExport}
+            />
+            <ButtonRemove textButton="Clear Data" onClick={handleClearData} />
+          </div>
+        </Modal>
+      ) : null}
     </>
   );
 };

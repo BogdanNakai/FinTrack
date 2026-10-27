@@ -12,8 +12,24 @@ export type TCategory =
   | "Education"
   | "Others";
 
-export type TType = "Income" | "Expense" | undefined;
+export type TType = "Income" | "Expense";
 
 export type TStatusGoal = "Ongoing" | "Completed";
 
-export type TTimePeriod = "Monthly" | "Weekly" | "Quarterly" | "Yearly";
+export type TTimePeriod = "All Time" | "Weekly" | "Monthly" | "Quarterly" | "Yearly";
+
+export type TCurrency = "INR" | "USD" | "EUR";
+
+export type TDateRange =
+  | "Today"
+  | "This Week"
+  | "This Month"
+  | "Last Month"
+  | "Last 3 Months"
+  | "All Time";
+
+export type TSortOption =
+  | "Newest First"
+  | "Oldest First"
+  | "Highest Amount"
+  | "Lowest Amount";

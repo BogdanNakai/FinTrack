@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 import type { IButtonProps } from "./Buttons.type";
 
-const ButtonLinkPrimary = ({ type ,textButton, link }: IButtonProps) => {
+const ButtonLinkPrimary = ({ type, textButton, link }: IButtonProps) => {
   return (
     <Link
       to={`${link}`}
       type={type}
-      className="flex justify-center rounded-lg tracking-[0.02em] px-5 box-border min-h-10 min-w-30 items-center bg-[#00B894] text-white hover:bg-[#00DCA0] active:scale-[0.95] active:bg-[#BEEBD8] transition duration-150 border border-[#e2e8f0]"
+      className="box-border flex min-h-11 min-w-30 items-center justify-center rounded-lg border border-line bg-brand px-5 text-sm font-medium tracking-[0.02em] text-white transition duration-150 hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 active:scale-[0.98]"
     >
       {textButton}
     </Link>

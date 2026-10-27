@@ -1,43 +1,58 @@
 import ButtonActions from "@/components/buttons/ButtonActions";
 import ElementTitleCategory from "@/components/ui/ElementTitleCategory";
 import ProgressLine from "@/components/ui/progressLine/ProgressLine";
-import { moneyFormatter } from "@/context/AppContext";
-import { BudgetContext } from "@/context/BudgetContext/useBudgetContext";
-import { ModalContext } from "@/context/ModalContexnt/useModalContext";
-import { useContext } from "react";
+import { useMoneyFormatter } from "@/hooks/useMoney";
+import type { IBudgetForm } from "@/types/budget.type";
 
-const ItemTable = () => {
-  const { resultFilterListBurget } = useContext(BudgetContext);
-  const { curentRecardsList } = useContext(ModalContext);
-  const perPage = 5;
-  const start = (curentRecardsList - 1) * perPage;
-  const visibleTrans = resultFilterListBurget.slice(start, start + perPage);
+interface IItemTableProps {
+  budgets: IBudgetForm[];
+}
+
+const ItemTable = ({ budgets }: IItemTableProps) => {
+  const moneyFormatter = useMoneyFormatter();
 
   return (
     <>
-      {visibleTrans.map((e, i) => {
+      {budgets.map((budget) => {
+        const spent = budget.budgetSpent ?? 0;
+        const remaining = budget.budgetLimit - spent;
+        const percent =
+          budget.budgetLimit > 0 ? (spent / budget.budgetLimit) * 100 : 0;
+
         return (
           <div
-            key={i}
-            className="bg-[#fff] hover:bg-[#F2F7FF] text-[#1E293B] flex items-center gap-[16px] min-h-[56px]  px-[10px] border-y border-[#143a6c16]"
+            key={budget.idRecord}
+            role="row"
+            className="flex min-h-14 items-center gap-4 border-b border-line px-4 text-ink transition-colors last:border-b-0 hover:bg-[#f8fafc]"
           >
-            <div className="text-[14px] font-normal flex-[0_1_18%]">
-              <ElementTitleCategory category={e.category} />
+            <div role="cell" className="flex-[0_1_18%] min-w-0 text-sm">
+              <ElementTitleCategory category={budget.category} />
             </div>
-            <div className="text-[14px] font-normal flex-[0_1_13.3%]">
-              {moneyFormatter.format(e.budgetLimit)}
+            <div
+              role="cell"
+              className="flex-[0_1_13.3%] text-right text-sm tabular-nums"
+            >
+              {moneyFormatter.format(budget.budgetLimit)}
             </div>
-            <div className="text-[14px] font-normal flex-[0_1_13.3%]">
-              {moneyFormatter.format(e.budgetSpent)}
+            <div
+              role="cell"
+              className="flex-[0_1_13.3%] text-right text-sm tabular-nums"
+            >
+              {moneyFormatter.format(spent)}
             </div>
-            <div className="text-[14px] font-normal flex-[0_1_13.3%]">
-              {moneyFormatter.format(e.budgetLimit - e.budgetSpent)}
+            <div
+              role="cell"
+              className={`flex-[0_1_13.3%] text-right text-sm font-medium tabular-nums ${
+                remaining < 0 ? "text-[#b91c1c]" : "text-ink"
+              }`}
+            >
+              {moneyFormatter.format(remaining)}
             </div>
-            <div className="text-[14px] font-normal flex-[0_1_25%] text-center">
-              <ProgressLine parsent={e.budgetSpent / (e.budgetLimit / 100)} />
+            <div role="cell" className="flex-[0_1_25%]">
+              <ProgressLine parsent={percent} />
             </div>
-            <div className="text-[14px] font-normal flex-[0_1_8.3%]">
-              <ButtonActions idRecord={e.idRecord} typeButton={'budget'} />
+            <div role="cell" className="flex flex-[0_1_8.3%] justify-center">
+              <ButtonActions idRecord={budget.idRecord} entity="budget" />
             </div>
           </div>
         );

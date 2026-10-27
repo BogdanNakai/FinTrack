@@ -1,7 +1,8 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-import { getStorage, setStorage } from "@/services/localStorage";
+import { getStorage } from "@/services/localStorage";
 import { STORAGE_KEYS } from "@/services/storageKeys";
+import type { TCurrency } from "@/types/category.type";
 import type {
   ITransactionForm,
   ITransactions,
@@ -9,15 +10,28 @@ import type {
 
 const { TRANSACTIONS } = STORAGE_KEYS;
 
-const storedTransactions = getStorage<ITransactionForm[] | ITransactions>(
-  TRANSACTIONS,
-  [],
-);
+type TStoredTransactions = ITransactionForm[] | ITransactions | null;
+
+const normalizeTransaction = (
+  transaction: ITransactionForm,
+): ITransactionForm => {
+  const legacyCurrency = (
+    transaction as unknown as { valute?: TCurrency }
+  ).valute;
+
+  return {
+    ...transaction,
+    currency: transaction.currency ?? legacyCurrency ?? "INR",
+  };
+};
+
+const storedTransactions = getStorage<TStoredTransactions>(TRANSACTIONS, null);
+const storedList = Array.isArray(storedTransactions)
+  ? storedTransactions
+  : (storedTransactions?.transactions ?? []);
 
 const initialState: ITransactions = {
-  transactions: Array.isArray(storedTransactions)
-    ? storedTransactions
-    : storedTransactions.transactions,
+  transactions: storedList.map(normalizeTransaction),
 };
 
 export const transactionsSlice = createSlice({
@@ -26,13 +40,11 @@ export const transactionsSlice = createSlice({
   reducers: {
     addTransaction: (state, action: PayloadAction<ITransactionForm>) => {
       state.transactions.push(action.payload);
-      setStorage(TRANSACTIONS, state.transactions);
     },
     deleteTransaction: (state, action: PayloadAction<string>) => {
       state.transactions = state.transactions.filter(
         (transaction) => transaction.idRecord !== action.payload,
       );
-      setStorage(TRANSACTIONS, state.transactions);
     },
     editTransaction: (state, action: PayloadAction<ITransactionForm>) => {
       state.transactions = state.transactions.map((transaction) =>
@@ -40,10 +52,24 @@ export const transactionsSlice = createSlice({
           ? action.payload
           : transaction,
       );
-      setStorage(TRANSACTIONS, state.transactions);
+    },
+    resetTransactions: (state) => {
+      state.transactions = [];
+    },
+    clearUserTransactions: (state, action: PayloadAction<string>) => {
+      state.transactions = state.transactions.filter(
+        (transaction) => transaction.idUser !== action.payload,
+      );
     },
   },
 });
 
 export default transactionsSlice.reducer;
-export const { addTransaction, deleteTransaction } = transactionsSlice.actions;
+
+export const {
+  addTransaction,
+  deleteTransaction,
+  editTransaction,
+  resetTransactions,
+  clearUserTransactions,
+} = transactionsSlice.actions;

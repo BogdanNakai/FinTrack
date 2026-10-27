@@ -1,49 +1,29 @@
 import deleteIcon from "@/assets/icon_remove.svg";
 import editIcon from "@/assets/icon_change.svg";
 import { useContext } from "react";
-import { ModalContext } from "@/context/ModalContexnt/useModalContext";
+import { ModalContext } from "@/context/ModalContext/useModalContext";
+import type { IButtonActionsProps } from "./Buttons.type";
 
-const ButtonActions = ({
-  idRecord,
-  typeButton,
-}: {
-  idRecord: string;
-    typeButton: string;
-}) => {
-  const {
-    setOpenModal,
-    setOpenModalMessageDelete,
-    setIdTransaction,
-    blockScroll,
-    setOpenModalChanges,
-    setDeleteTarget,
-  } = useContext(ModalContext);
+const ButtonActions = ({ idRecord, entity }: IButtonActionsProps) => {
+  const { openEditModal, openDeleteModal } = useContext(ModalContext);
 
   return (
     <span className="flex justify-start gap-1.5">
       <button
         type="button"
-        className="bg-[#F5C644] w-9 h-9 rounded-full flex justify-center items-center"
-        onClick={() => {
-          setOpenModalChanges(true);
-          setOpenModal(true);
-          setIdTransaction(idRecord);
-          blockScroll();
-        }}
+        aria-label={`Edit ${entity}`}
+        className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F5C644] transition hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1"
+        onClick={() => openEditModal(entity, idRecord)}
       >
-        <img src={editIcon} alt="Image" />
+        <img src={editIcon} alt="" aria-hidden="true" />
       </button>
       <button
         type="button"
-        className="bg-[#EF4444] w-9 min-h-9 rounded-full flex justify-center items-center"
-        onClick={() => {
-          setDeleteTarget(typeButton);
-          setIdTransaction(idRecord);
-          setOpenModalMessageDelete(true);
-          blockScroll();
-        }}
+        aria-label={`Delete ${entity}`}
+        className="flex h-11 w-11 items-center justify-center rounded-full bg-[#DC2626] transition hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1"
+        onClick={() => openDeleteModal(entity, idRecord)}
       >
-        <img src={deleteIcon} alt="Image" />
+        <img src={deleteIcon} alt="" aria-hidden="true" />
       </button>
     </span>
   );

@@ -1,8 +1,8 @@
-import type { TCategory, TStatusGoal } from "./category.type";
+import type { TCategory, TCurrency, TStatusGoal } from "./category.type";
 
 export interface IGoalForm {
   idUser: string;
-  valute: string;
+  currency: TCurrency;
   idRecord: string;
   goalName: string;
   targetAmount: number;

@@ -1,15 +1,29 @@
 import type { IButtonProps } from "./Buttons.type";
 
-const ButtonPrimary = ({ textButton, type, isValid }: IButtonProps) => {
+const Spinner = () => (
+  <span
+    aria-hidden="true"
+    className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+  />
+);
 
-  const newLocal =
-    "flex justify-center rounded-lg tracking-[0.02em] px-5 box-border min-h-[40px] min-w-[120px] items-center bg-[#00B894] text-white hover:bg-[#00DCA0] active:scale-[0.95] active:bg-[#BEEBD8] transition duration-150 border border-[#e2e8f0]";
-  return (
-    <button type={type} className={newLocal}
-    >
-      {isValid ? "Save" : textButton}
-    </button>
-  );
-};
+const ButtonPrimary = ({
+  textButton,
+  type,
+  disabled,
+  loading = false,
+  onClick,
+}: IButtonProps) => (
+  <button
+    type={type}
+    disabled={disabled || loading}
+    onClick={onClick}
+    aria-busy={loading || undefined}
+    className="box-border flex min-h-11 min-w-[120px] items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm font-medium tracking-[0.02em] text-white transition duration-150 hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 active:scale-[0.98] active:bg-[#00a383] disabled:cursor-not-allowed disabled:opacity-60"
+  >
+    {loading ? <Spinner /> : null}
+    {textButton}
+  </button>
+);
 
 export default ButtonPrimary;

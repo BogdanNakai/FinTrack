@@ -11,7 +11,7 @@ import freelance from "@/assets/icon_freelance.svg"
 import salary from "@/assets/icon_salary.svg"
 import savings from "@/assets/icon_savings.svg"
 import type { IIconCategory } from "./Ui.type"
-import { getCategoryLabel } from "@/context/AppContext"
+import { getCategoryLabel } from "@/constants/app"
 import type { TCategory } from "@/types/category.type"
 
 const categoryIcons: Record<TCategory, string> = {
@@ -30,7 +30,7 @@ const categoryIcons: Record<TCategory, string> = {
 };
 
 const ElementTitleCategory = ({ category }: IIconCategory) => {
-  const image = categoryIcons[category];
+  const image = categoryIcons[category] ?? others;
 
   return (
     <>

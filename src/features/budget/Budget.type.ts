@@ -1,7 +1,4 @@
 export interface IBudgetCard {
   title: string;
-  amount?: number;
-  type: string;
+  type: "budget" | "spent" | "remaining";
 }
-
-

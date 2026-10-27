@@ -4,4 +4,5 @@ export const STORAGE_KEYS = {
   TRANSACTIONS: "transactions",
   BUDGETS: "budgets",
   GOALS: "goals",
+  PREFERENCES: "preferences",
 };

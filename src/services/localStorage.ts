@@ -1,5 +1,15 @@
-export const getStorage = <DataStore>(key: string, defaultValue: DataStore): DataStore => {
-  const data = localStorage.getItem(key);
+export const getStorage = <DataStore>(
+  key: string,
+  defaultValue: DataStore,
+): DataStore => {
+  let data: string | null;
+
+  try {
+    data = localStorage.getItem(key);
+  } catch (error) {
+    console.error(`Error reading localStorage key "${key}":`, error);
+    return defaultValue;
+  }
 
   if (!data) {
     return defaultValue;
@@ -17,9 +27,17 @@ export const getStorage = <DataStore>(key: string, defaultValue: DataStore): Dat
 };
 
 export const setStorage = <DataStore>(key: string, data: DataStore) => {
-  localStorage.setItem(key, JSON.stringify(data));
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+  } catch (error) {
+    console.error(`Error saving data to localStorage for key "${key}":`, error);
+  }
 };
 
 export const removeStorage = (key: string) => {
-  localStorage.removeItem(key);
+  try {
+    localStorage.removeItem(key);
+  } catch (error) {
+    console.error(`Error removing localStorage key "${key}":`, error);
+  }
 };

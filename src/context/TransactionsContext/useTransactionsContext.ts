@@ -4,10 +4,10 @@ import type { ITransactionContext } from "../Context.type";
 export const TransactionContext = createContext<ITransactionContext>({
   transactions: [],
   resultTransactions: [],
-  dateRange: "",
-  transactionType: "",
-  sortPrice: "",
+  dateRange: "This Month",
+  transactionType: "All Type",
+  sortOption: "Newest First",
   setTransactionType: () => undefined,
   setDateRange: () => undefined,
-  setSortPrice: () => undefined,
+  setSortOption: () => undefined,
 });

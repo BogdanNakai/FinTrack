@@ -1,107 +1,124 @@
-import { getStorage } from "@/services/localStorage";
 import type {
   ContextProviderProps,
   IBudgetContext,
-  TGetResultListBudge,
-  TGetTotalSpentTransactions,
+  TGetResultListBudget,
   TGetTotalSumBudget,
 } from "../Context.type";
 import { BudgetContext } from "./useBudgetContext";
 import { useAppSelector } from "@/app/hooks";
-import { STORAGE_KEYS } from "@/services/storageKeys";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import dayjs from "dayjs";
-import type { TCategory } from "@/types/category.type";
+import { MONTH_FORMAT } from "@/utils/date";
+import { getSpendByCategory } from "@/utils/finance";
+import type { IBudgetForm } from "@/types/budget.type";
+import { useActiveUserId } from "@/hooks/useActiveUserId";
+
+const getResultListBudget: TGetResultListBudget = (
+  budgets,
+  spendByCategory,
+  targetMonth,
+  targetCategory,
+) =>
+  budgets
+    .filter(
+      (budget) =>
+        budget.month === targetMonth &&
+        (targetCategory === "All Categories" ||
+          budget.category === targetCategory),
+    )
+    .map((budget) => ({
+      ...budget,
+      budgetSpent: spendByCategory[budget.category] ?? 0,
+    }));
+
+const getTotalSumBudget: TGetTotalSumBudget = (budgets) =>
+  budgets.reduce(
+    (accumulator, budget) => {
+      accumulator.totalBudget += budget.budgetLimit;
+      accumulator.totalSpent += budget.budgetSpent ?? 0;
+      return accumulator;
+    },
+    { totalBudget: 0, totalSpent: 0 },
+  );
 
 const BudgetProvider = ({ children }: ContextProviderProps) => {
-  const idUser = getStorage(STORAGE_KEYS.ACTIVE_USER_ID, "");
-  const listBudgets = useAppSelector((state) => state.budgets.budgets).filter(
-    (budget) => budget.idUser === idUser,
-  );
-  const transactions = useAppSelector(
+  const idUser = useActiveUserId();
+  const storedBudgets = useAppSelector((state) => state.budgets.budgets);
+  const storedTransactions = useAppSelector(
     (state) => state.transactions.transactions,
-  ).filter((transaction) => transaction.idUser === idUser);
+  );
 
-  const [month, setMonth] = useState(dayjs().format("YYYY-MM"));
+  const allBudgets = useMemo<IBudgetForm[]>(
+    () => storedBudgets.filter((budget) => budget.idUser === idUser),
+    [storedBudgets, idUser],
+  );
+  const transactions = useMemo(
+    () =>
+      storedTransactions.filter(
+        (transaction) => transaction.idUser === idUser,
+      ),
+    [storedTransactions, idUser],
+  );
+
+  const [month, setMonth] = useState(dayjs().format(MONTH_FORMAT));
   const [category, setCategory] = useState("All Categories");
-  const lastMonth = dayjs(month).subtract(1, "month").format("YYYY-MM");
+  const lastMonth = dayjs(`${month}-01`)
+    .subtract(1, "month")
+    .format(MONTH_FORMAT);
 
-  const getResultListBudget: TGetResultListBudge = (
-    listBudgets,
-    spendByCategory,
-    month,
-  ) => {
-    return listBudgets
-      .filter((e) => {
-        const filteredMonth = e.month === month;
-        const filteredCategories =
-          category !== "All Categories" ? e.category === category : e;
-
-        return filteredMonth && filteredCategories;
-      })
-      .map((e) => {
-        return {
-          ...e,
-          budgetSpent: spendByCategory[e.category] || 0,
-        };
-      });
-  };
-
-  const getTotalSumBudget: TGetTotalSumBudget = (resultFilterListBurget) => {
-    return resultFilterListBurget.reduce(
-      (acc, curent) => {
-        if (curent.budgetLimit || curent.budgetSpent) {
-          acc["totalBudget"] = (acc["totalBudget"] || 0) + curent.budgetLimit;
-          acc["totalSpent"] = (acc["totalSpent"] || 0) + curent.budgetSpent;
-          return acc;
-        }
-        return acc;
-      },
-      { totalBudget: 0, totalSpent: 0 },
-    );
-  };
-
-  const getTotalSpentTransactions: TGetTotalSpentTransactions = (month) => {
-    return transactions.reduce<Partial<Record<TCategory, number>>>(
-      (acc, curent) => {
-        if (
-          curent.type === "Expense" &&
-          dayjs(curent.date).format("YYYY-MM") === month
-        ) {
-          acc[curent.category] = (acc[curent.category] ?? 0) + curent.amount;
-        }
-        return acc;
-      },
-      {},
-    );
-  };
-
-  const spentByCategory = getTotalSpentTransactions(month);
-  const spentByCategoryLastMonth = getTotalSpentTransactions(lastMonth);
-  const resultFilterListBurget = getResultListBudget(
-    listBudgets,
-    spentByCategory,
-    month,
+  const spentByCategory = useMemo(
+    () => getSpendByCategory(transactions, month),
+    [transactions, month],
   );
-  const resultFilterListBurgetLasMonth = getResultListBudget(
-    listBudgets,
-    spentByCategoryLastMonth,
-    lastMonth,
-  );
-  const totalBudgetAmountMonth = getTotalSumBudget(resultFilterListBurget);
-  const totalBudgetAmountLastMonth = getTotalSumBudget(
-    resultFilterListBurgetLasMonth,
+  const spentByCategoryLastMonth = useMemo(
+    () => getSpendByCategory(transactions, lastMonth),
+    [transactions, lastMonth],
   );
 
-  const value: IBudgetContext = {
-    totalBudgetAmountMonth,
-    totalBudgetAmountLastMonth,
-    resultFilterListBurget,
-    category,
-    setCategory,
-    month,
-    setMonth,
-  };
+  const resultFilterListBudget = useMemo(
+    () => getResultListBudget(allBudgets, spentByCategory, month, category),
+    [allBudgets, spentByCategory, month, category],
+  );
+  const resultFilterListBudgetLastMonth = useMemo(
+    () =>
+      getResultListBudget(
+        allBudgets,
+        spentByCategoryLastMonth,
+        lastMonth,
+        category,
+      ),
+    [allBudgets, spentByCategoryLastMonth, lastMonth, category],
+  );
+
+  const totalBudgetAmountMonth = useMemo(
+    () => getTotalSumBudget(resultFilterListBudget),
+    [resultFilterListBudget],
+  );
+  const totalBudgetAmountLastMonth = useMemo(
+    () => getTotalSumBudget(resultFilterListBudgetLastMonth),
+    [resultFilterListBudgetLastMonth],
+  );
+
+  const value = useMemo<IBudgetContext>(
+    () => ({
+      allBudgets,
+      totalBudgetAmountMonth,
+      totalBudgetAmountLastMonth,
+      resultFilterListBudget,
+      category,
+      setCategory,
+      month,
+      setMonth,
+    }),
+    [
+      allBudgets,
+      totalBudgetAmountMonth,
+      totalBudgetAmountLastMonth,
+      resultFilterListBudget,
+      category,
+      month,
+    ],
+  );
 
   return (
     <BudgetContext.Provider value={value}>{children}</BudgetContext.Provider>

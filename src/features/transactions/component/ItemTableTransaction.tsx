@@ -1,54 +1,73 @@
 import ButtonActions from "@/components/buttons/ButtonActions";
 import ElementTitleCategory from "@/components/ui/ElementTitleCategory";
-import { moneyFormatter } from "@/context/AppContext";
-import { useContext } from "react";
-import { ModalContext } from "@/context/ModalContexnt/useModalContext";
-import { TransactionContext } from "@/context/TransactionsContext/useTransactionsContext";
+import { useMoneyFormatter } from "@/hooks/useMoney";
+import type { ITransactionForm } from "@/types/transaction.types";
+import dayjs from "dayjs";
 
-const ItemTableTransaction = () => {
-  const { transactions, resultTransactions } = useContext(TransactionContext);
-  const { curentRecardsList } = useContext(ModalContext);
-  const perPage = 8;
-  const start = (curentRecardsList - 1) * perPage;
-  const visibleTrans = resultTransactions.slice(start, start + perPage);
+interface IItemTableTransactionProps {
+  transactions: ITransactionForm[];
+}
+
+const ItemTableTransaction = ({
+  transactions,
+}: IItemTableTransactionProps) => {
+  const moneyFormatter = useMoneyFormatter();
 
   return (
     <>
-      {visibleTrans.map((e, i) => {
+      {transactions.map((transaction) => {
+        const isExpense = transaction.type === "Expense";
+
         return (
           <div
-            key={i}
-            className="bg-white hover:bg-[#F2F7FF] text-[#1E293B] flex justify-center items-center gap-[16px] min-h-[56px]  px-[10px] border-y border-[#143a6c16]"
+            key={transaction.idRecord}
+            role="row"
+            className="flex min-h-14 items-center gap-4 border-b border-line px-4 text-ink transition-colors last:border-b-0 hover:bg-[#f8fafc]"
           >
-            <div className="text-[14px] font-normal flex-[0_1_10%]">
-              {new Date(e.date).toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "short",
-                year: "numeric",
-              })}
+            <div role="cell" className="flex-[0_1_10%] text-sm">
+              {dayjs(transaction.date).format("D MMM YYYY")}
             </div>
-            <div className="text-[14px] font-normal flex-[0_1_18.3%]">
-              <ElementTitleCategory category={e.category} />
+            <div
+              role="cell"
+              className="flex-[0_1_18.3%] min-w-0 text-sm"
+            >
+              <ElementTitleCategory category={transaction.category} />
             </div>
-            <div className="text-[14px] font-normal flex-[0_1_24.5%]">
-              {e.description}
+            <div
+              role="cell"
+              className="flex-[0_1_24.5%] min-w-0 truncate text-sm"
+              title={transaction.description}
+            >
+              {transaction.description}
             </div>
-            <div className="text-[14px] font-normal flex-[0_1_11.6%]">
-              {moneyFormatter.format(e.amount)}
+            <div
+              role="cell"
+              className={`flex-[0_1_11.6%] text-right text-sm font-medium tabular-nums ${
+                isExpense ? "text-[#b91c1c]" : "text-[#047857]"
+              }`}
+            >
+              {isExpense ? "−" : "+"}
+              {moneyFormatter.format(transaction.amount)}
             </div>
-            <div className="text-[14px] font-normal flex-[0_1_8.3%] text-center">
-              {e.type === "Expense" ? (
-                <span className="flex items-center justify-center w-25 h-7 rounded-4xl bg-[#fdecec] text-[#c72525]">
-                  Expense
-                </span>
-              ) : (
-                <span className="flex items-center justify-center w-25 h-7 rounded-4xl bg-[#e6f9ec] text-[#0b8a36]">
-                  Income
-                </span>
-              )}
+            <div role="cell" className="flex-[0_1_8.3%] text-center text-sm">
+              <span
+                className={`inline-flex h-7 w-20 items-center justify-center rounded-full text-xs ${
+                  isExpense
+                    ? "bg-[#fdecec] text-[#b91c1c]"
+                    : "bg-[#e6f9ec] text-[#047857]"
+                }`}
+              >
+                {transaction.type}
+              </span>
             </div>
-            <div className="text-[14px] font-normal flex-[0_1_8.3%] text-center">
-              <ButtonActions idRecord={e.idRecord} typeButton="transaction" />
+            <div
+              role="cell"
+              className="flex flex-[0_1_8.3%] justify-center"
+            >
+              <ButtonActions
+                idRecord={transaction.idRecord}
+                entity="transaction"
+              />
             </div>
           </div>
         );

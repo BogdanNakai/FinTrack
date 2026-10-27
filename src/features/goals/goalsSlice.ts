@@ -1,15 +1,32 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-import { getStorage, setStorage } from "@/services/localStorage";
+import { getStorage } from "@/services/localStorage";
 import { STORAGE_KEYS } from "@/services/storageKeys";
+import type { TCurrency } from "@/types/category.type";
 import type { IGoalForm, IGoals } from "@/types/goals.types";
 
 const { GOALS } = STORAGE_KEYS;
 
-const storedGoals = getStorage<IGoalForm[] | IGoals>(GOALS, []);
+type TStoredGoals = IGoalForm[] | IGoals | null;
+
+const normalizeGoal = (goal: IGoalForm): IGoalForm => {
+  const legacyCurrency = (goal as unknown as { valute?: TCurrency }).valute;
+
+  return {
+    ...goal,
+    currency: goal.currency ?? legacyCurrency ?? "INR",
+    savedAmount: goal.savedAmount ?? 0,
+    status: goal.status ?? "Ongoing",
+  };
+};
+
+const storedGoals = getStorage<TStoredGoals>(GOALS, null);
+const storedList = Array.isArray(storedGoals)
+  ? storedGoals
+  : (storedGoals?.goals ?? []);
 
 const initialState: IGoals = {
-  goals: Array.isArray(storedGoals) ? storedGoals : storedGoals.goals,
+  goals: storedList.map(normalizeGoal),
 };
 
 export const goalsSlice = createSlice({
@@ -18,22 +35,32 @@ export const goalsSlice = createSlice({
   reducers: {
     addGoal: (state, action: PayloadAction<IGoalForm>) => {
       state.goals.push(action.payload);
-      setStorage(GOALS, state.goals);
     },
     deleteGoal: (state, action: PayloadAction<string>) => {
       state.goals = state.goals.filter(
         (goal) => goal.idRecord !== action.payload,
       );
-      setStorage(GOALS, state.goals);
     },
     editGoal: (state, action: PayloadAction<IGoalForm>) => {
       state.goals = state.goals.map((goal) =>
         goal.idRecord === action.payload.idRecord ? action.payload : goal,
       );
-      setStorage(GOALS, state.goals);
+    },
+    resetGoals: (state) => {
+      state.goals = [];
+    },
+    clearUserGoals: (state, action: PayloadAction<string>) => {
+      state.goals = state.goals.filter((goal) => goal.idUser !== action.payload);
     },
   },
 });
 
 export default goalsSlice.reducer;
-export const { addGoal } = goalsSlice.actions;
+
+export const {
+  addGoal,
+  deleteGoal,
+  editGoal,
+  resetGoals,
+  clearUserGoals,
+} = goalsSlice.actions;

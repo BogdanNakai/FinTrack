@@ -12,9 +12,11 @@
 
 	&__parsent {
 		position: absolute;
-		right: 16px;
+		right: 8px;
 		z-index: 3;
-		font-size: 8px;
+		font-size: 10px;
+		font-weight: 500;
+		line-height: 1;
 		color: var(--text-color-parcent);
 	}
 

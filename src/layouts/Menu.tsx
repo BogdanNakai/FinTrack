@@ -1,13 +1,35 @@
 import "@/css/header.scss";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 import type { IMenu } from "./Layouts.type";
 
 const Menu = ({ active }: IMenu) => {
-  const toggleMenu = () => {
-    document.documentElement.toggleAttribute("data-fls-menu-open");
-  };
+  const [isOpen, setIsOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-fls-menu-open", isOpen);
+
+    return () => document.documentElement.removeAttribute("data-fls-menu-open");
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
+
   const closeMenu = () => {
-    document.documentElement.removeAttribute("data-fls-menu-open");
+    setIsOpen(false);
   };
 
   const menuItems = [
@@ -19,34 +41,42 @@ const Menu = ({ active }: IMenu) => {
   ];
 
   return (
-    <>
-      <div className="header__menu menu flex">
-        <button
-          onClick={() => toggleMenu()}
-          type="button"
-          className="menu__icon icon-menu"
-        >
-          <span></span>
-        </button>
-        <nav className="menu__body">
-          <ul className="menu__list flex items-center ">
-            {menuItems.map((e) => (
-              <li key={e.id} className="menu__item flex items-center gap-2">
-                <Link
-                  onClick={closeMenu}
-                  to={e.url}
-                  className={`menu__link text-[16px] block p-[10px] ${
-                    e.id === active ? "menu__link-active" : null
-                  }`}
-                >
-                  {e.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-    </>
+    <div className="header__menu menu order-3 flex md:order-none">
+      <button
+        ref={buttonRef}
+        onClick={() => setIsOpen((open) => !open)}
+        type="button"
+        aria-label={isOpen ? "Close menu" : "Open menu"}
+        aria-expanded={isOpen}
+        aria-controls="primary-navigation"
+        className="menu__icon icon-menu rounded-lg text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      >
+        <span></span>
+      </button>
+      <nav
+        id="primary-navigation"
+        aria-label="Main"
+        className="menu__body"
+        key={pathname}
+      >
+        <ul className="menu__list flex items-center">
+          {menuItems.map((item) => (
+            <li key={item.id} className="menu__item">
+              <Link
+                onClick={closeMenu}
+                to={item.url}
+                aria-current={item.id === active ? "page" : undefined}
+                className={`menu__link p-[10px] text-base ${
+                  item.id === active ? "menu__link-active" : ""
+                }`}
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
   );
 };
 

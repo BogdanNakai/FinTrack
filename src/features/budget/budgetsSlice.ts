@@ -1,15 +1,23 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-import { getStorage, setStorage } from "@/services/localStorage";
+import { getStorage } from "@/services/localStorage";
 import { STORAGE_KEYS } from "@/services/storageKeys";
 import type { IBudgetForm, IBudgets } from "@/types/budget.type";
 
 const { BUDGETS } = STORAGE_KEYS;
 
-const storedBudgets = getStorage<IBudgetForm[] | IBudgets>(BUDGETS, []);
+type TStoredBudgets = IBudgetForm[] | IBudgets | null;
+
+const storedBudgets = getStorage<TStoredBudgets>(BUDGETS, null);
+const storedList = Array.isArray(storedBudgets)
+  ? storedBudgets
+  : (storedBudgets?.budgets ?? []);
 
 const initialState: IBudgets = {
-  budgets: Array.isArray(storedBudgets) ? storedBudgets : storedBudgets.budgets,
+  budgets: storedList.map((budget) => ({
+    ...budget,
+    budgetSpent: budget.budgetSpent ?? 0,
+  })),
 };
 
 export const budgetsSlice = createSlice({
@@ -18,22 +26,34 @@ export const budgetsSlice = createSlice({
   reducers: {
     addBudget: (state, action: PayloadAction<IBudgetForm>) => {
       state.budgets.push(action.payload);
-      setStorage(BUDGETS, state.budgets);
     },
     deleteBudget: (state, action: PayloadAction<string>) => {
       state.budgets = state.budgets.filter(
-        (budgets) => budgets.idRecord !== action.payload,
+        (budget) => budget.idRecord !== action.payload,
       );
-      setStorage(BUDGETS, state.budgets);
     },
     editBudget: (state, action: PayloadAction<IBudgetForm>) => {
-      state.budgets = state.budgets.map((budgets) =>
-        budgets.idRecord === action.payload.idRecord ? action.payload : budgets,
+      state.budgets = state.budgets.map((budget) =>
+        budget.idRecord === action.payload.idRecord ? action.payload : budget,
       );
-      setStorage(BUDGETS, state.budgets);
+    },
+    resetBudgets: (state) => {
+      state.budgets = [];
+    },
+    clearUserBudgets: (state, action: PayloadAction<string>) => {
+      state.budgets = state.budgets.filter(
+        (budget) => budget.idUser !== action.payload,
+      );
     },
   },
 });
 
 export default budgetsSlice.reducer;
-export const { addBudget } = budgetsSlice.actions;
+
+export const {
+  addBudget,
+  deleteBudget,
+  editBudget,
+  resetBudgets,
+  clearUserBudgets,
+} = budgetsSlice.actions;

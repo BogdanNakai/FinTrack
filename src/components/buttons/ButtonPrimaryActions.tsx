@@ -1,24 +1,22 @@
-import type { IButtonProps } from "./Buttons.type";
-import plus from "@/assets/icon_plus.svg";
-import { ModalContext } from "@/context/ModalContexnt/useModalContext";
 import { useContext } from "react";
+import type { IButtonPrimaryActionsProps } from "./Buttons.type";
+import plus from "@/assets/icon_plus.svg";
+import { ModalContext } from "@/context/ModalContext/useModalContext";
 
 const ButtonPrimaryActions = ({
   textButton,
   type = "button",
-}: IButtonProps) => {
-  const { setOpenModal, blockScroll } = useContext(ModalContext);
+  entity,
+}: IButtonPrimaryActionsProps) => {
+  const { openAddModal } = useContext(ModalContext);
 
   return (
     <button
       type={type}
-      onClick={() => {
-        setOpenModal(true);
-        blockScroll();
-      }}
-      className="flex justify-center items-center gap-3.75 rounded-lg tracking-[0.02em] px-5 box-border min-h-10 min-w-30 bg-[#00B894] text-white hover:bg-[#00DCA0] active:scale-[0.95] active:bg-[#BEEBD8] transition duration-150 border border-[#e2e8f0]"
+      onClick={() => openAddModal(entity)}
+      className="flex min-h-11 min-w-30 items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm font-medium tracking-[0.02em] text-white transition duration-150 hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 active:scale-[0.98]"
     >
-      <img src={plus} alt="Image" />
+      <img src={plus} alt="" aria-hidden="true" />
       {textButton}
     </button>
   );

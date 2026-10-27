@@ -9,32 +9,48 @@ import {
 import { Pie } from "react-chartjs-2";
 import type { MyComponentProps } from "./Charts.types";
 
-
-
 ChartJS.register(ArcElement, Tooltip);
 ChartJS.defaults.font.family = '"Inter", sans-serif';
 
 const options: ChartOptions<"pie"> = {
   responsive: true,
   maintainAspectRatio: false,
-
   layout: {
     padding: {
       top: 10,
       right: 10,
-      bottom: 30, // місце для 3D-товщини
+      bottom: 30,
       left: 10,
     },
   },
-
   plugins: {
     legend: {
       display: false,
     },
     tooltip: {
-      enabled: false,
+      enabled: true,
+      callbacks: {
+        label: (context) => `${context.label}: ${context.parsed}%`,
+      },
     },
   },
+};
+
+const isLightColor = (hex: string) => {
+  const normalized = hex.replace("#", "");
+  const full =
+    normalized.length === 3
+      ? normalized
+          .split("")
+          .map((char) => char + char)
+          .join("")
+      : normalized;
+  const red = parseInt(full.slice(0, 2), 16);
+  const green = parseInt(full.slice(2, 4), 16);
+  const blue = parseInt(full.slice(4, 6), 16);
+  const luminance = (0.299 * red + 0.587 * green + 0.114 * blue) / 255;
+
+  return luminance > 0.65;
 };
 
 const ExpenseBreakdownCard: React.FC<MyComponentProps> = ({
@@ -42,17 +58,15 @@ const ExpenseBreakdownCard: React.FC<MyComponentProps> = ({
   title,
   text,
 }) => {
-  
   const bottomDepthPlugin: Plugin<"pie"> = {
     id: "bottomDepthPlugin",
     beforeDatasetDraw(chart) {
       const { ctx } = chart;
       const meta = chart.getDatasetMeta(0);
-      const depth = 26; // Товщина бічної грані
+      const depth = 26;
 
       ctx.save();
 
-      // Малюємо шар за шаром зсув по Y для створення товщини
       for (let i = depth; i > 0; i--) {
         meta.data.forEach((element, index) => {
           const arc = element as ArcElement;
@@ -60,7 +74,8 @@ const ExpenseBreakdownCard: React.FC<MyComponentProps> = ({
           const { startAngle, endAngle, outerRadius, innerRadius, x, y } = arc;
           const category = categoriesData[index];
 
-          // Малюємо грань тільки якщо сектор знаходиться в нижній півсфері (кути від ~0° до ~180°)
+          if (!category) return;
+
           const midAngle = startAngle + (endAngle - startAngle) / 2;
           const isBottomSector = Math.sin(midAngle) > -0.2;
 
@@ -84,11 +99,12 @@ const ExpenseBreakdownCard: React.FC<MyComponentProps> = ({
       const { ctx } = chart;
       const meta = chart.getDatasetMeta(0);
 
-      // Малюємо білі відсотки поверх секторів
       meta.data.forEach((element, index) => {
         const arc = element as ArcElement;
         const { startAngle, endAngle, outerRadius, x, y } = arc;
-        const val = categoriesData[index].value;
+        const category = categoriesData[index];
+
+        if (!category || category.value < 4) return;
 
         const midAngle = startAngle + (endAngle - startAngle) / 2;
         const textRadius = outerRadius * 0.65;
@@ -96,15 +112,14 @@ const ExpenseBreakdownCard: React.FC<MyComponentProps> = ({
         const textY = y + Math.sin(midAngle) * textRadius;
 
         ctx.save();
-        ctx.fillStyle = "#ffffff";
-        ctx.font = '600 14px "Inter", sans-serif';
+        ctx.fillStyle = isLightColor(category.color) ? "#1E293B" : "#ffffff";
+        ctx.font = '600 13px "Inter", sans-serif';
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
 
-        // Компенсуємо нахил контейнера, щоб текст не виглядав сплюснутим
         ctx.translate(textX, textY);
         ctx.scale(1, 1.4);
-        ctx.fillText(`${val}%`, 0, 0);
+        ctx.fillText(`${category.value}%`, 0, 0);
         ctx.restore();
       });
     },
@@ -122,36 +137,53 @@ const ExpenseBreakdownCard: React.FC<MyComponentProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-2xl p-3 lg:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.05)] min-w-auto md:min-w-[340px] max-w-[520px] w-full h-full min-h-auto md:min-h-[300px] lg:min-h-[330px]">
-      <div className="items-center gap-1.5 justify-between pb-[12px]">
-        <h3 className="text-[18px] text-[#1E293B] font-bold">{title}</h3>
-        <p className=" text-[12px] lg:text-sm text-left text-slate-500">
-          {text}
+    <div className="card mx-auto w-full max-w-[560px] p-4 md:p-6">
+      <div className="pb-3">
+        <h3 className="text-base font-semibold text-ink md:text-lg">{title}</h3>
+        <p className="mt-1 text-xs text-muted md:text-sm">{text}</p>
+      </div>
+      {categoriesData.length === 0 ? (
+        <p className="py-16 text-center text-sm text-muted">
+          No data for the selected filters.
         </p>
-      </div>
-      <div className="flex items-start justify-between lg:flex-nowrap gap-2.5 lg:gap-5 max-[425px]:flex-wrap">
-        <div
-          className="max-w-[265px] w-full h-[224px] origin-left"
-          style={{
-            transform: "scaleY(0.75)",
-          }}
-        >
-          <Pie data={data} options={options} plugins={[bottomDepthPlugin]} />
+      ) : (
+        <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:justify-between lg:flex-nowrap">
+          <div
+            className="h-[210px] w-full max-w-[250px] origin-left"
+            style={{ transform: "scaleY(0.75)" }}
+          >
+            <Pie data={data} options={options} plugins={[bottomDepthPlugin]} />
+          </div>
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:min-w-[140px]">
+            {categoriesData.map((item) => (
+              <div
+                key={item.label}
+                className="flex items-center justify-between gap-3"
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <span
+                    className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: item.color }}
+                  />
+                  <span className="truncate text-xs font-medium text-ink">
+                    {item.label}
+                  </span>
+                </span>
+                <span className="text-xs tabular-nums text-muted">
+                  {item.value}%
+                </span>
+              </div>
+            ))}
+          </div>
+          <ul className="sr-only">
+            {categoriesData.map((item) => (
+              <li key={`summary-${item.label}`}>
+                {item.label}: {item.value} percent
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="flex min-w-[120px] flex-col max-[425px]:flex-row max-[425px]:flex-wrap max-[425px]:gap-2 gap-[7.2px]">
-          {categoriesData.map((item) => (
-            <div key={item.label} className="flex items-center gap-2.5">
-              <span
-                className="inline-block h-3 w-3 rounded-full"
-                style={{ backgroundColor: item.color }}
-              />
-              <span className="text-[10px] lg:text-sm font-medium text-slate-700">
-                {item.label}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+      )}
     </div>
   );
 };

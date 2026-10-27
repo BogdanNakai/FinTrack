@@ -1,79 +1,122 @@
-import ProgressLine from "@/components/ui/progressLine/ProgressLine";
-import { useContext, useState } from "react";
 import ButtonActions from "@/components/buttons/ButtonActions";
+import ProgressLine from "@/components/ui/progressLine/ProgressLine";
 import { GoalContext } from "@/context/GoalContext/useGoalsContext";
+import { useMoneyFormatter } from "@/hooks/useMoney";
 import dayjs from "dayjs";
+import { useContext, useId, useState } from "react";
 
 const GoalCard = () => {
-  const { goalsResult } = useContext(GoalContext);  
-  const [activeCardId, setActiveCardId] = useState(null);
-  const toggleCard = (id) => {
-    setActiveCardId(activeCardId === id ? null : id);
+  const moneyFormatter = useMoneyFormatter();
+  const { goalsResult } = useContext(GoalContext);
+  const [activeCardId, setActiveCardId] = useState<string | null>(null);
+  const baseId = useId();
+
+  const toggleCard = (idRecord: string) => {
+    setActiveCardId((current) => (current === idRecord ? null : idRecord));
   };
 
   return (
     <>
-      {goalsResult.map((goal, index) => {
-        const percent = goal.targetAmount
-          ? Math.round((goal.savedAmount / goal.targetAmount) * 100)
-          : 0;
-        const isCurrentActive = activeCardId === goal.idRecord;
-        percent >= 100 ? (goal.status = "Completed") : null;
+      {goalsResult.map((goal) => {
+        const isOpen = activeCardId === goal.idRecord;
+        const detailsId = `${baseId}-${goal.idRecord}`;
 
         return (
-          <div
-            onClick={() => toggleCard(goal.idRecord)}
-            key={index}
-            className={`p-[16px] shadow-[0_6px_18px_0_rgba(2,6,23,0.06)] bg-[#fff] rounded-[12px] max-w-[360px] w-full grid gap-[12px] transition-all duration-300 ease-in-out cursor-pointer ${
-              isCurrentActive ? "max-h-[400px]" : "max-h-[250px]"
-            }`}
+          <article
+            key={goal.idRecord}
+            className="flex h-full w-full flex-col gap-3 rounded-2xl bg-white p-4 shadow-card"
           >
-            <div>
-              <h3 className="text-[16px] font-semibold tracking-tight">
-                {goal.goalName}
-              </h3>
-              <p className="text-[12px] text-gray-700">{goal.category}</p>
-            </div>
-            <p className="text-[16px] text-[#64748B] tracking-tight flex items-center">
-              {goal.targetAmount.toLocaleString("en-US", {
-                minimumFractionDigits: 0,
-              })}{" "}
-              Target |{" "}
-               {goal.savedAmount.toLocaleString("en-US", {
-                minimumFractionDigits: 0,
-              })}{" "}
-              Saved
+            <button
+              type="button"
+              onClick={() => toggleCard(goal.idRecord)}
+              aria-expanded={isOpen}
+              aria-controls={detailsId}
+              className="flex w-full items-start justify-between gap-3 rounded-lg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            >
+              <span className="min-w-0">
+                <span className="block truncate text-base font-semibold text-ink">
+                  {goal.goalName}
+                </span>
+                <span className="mt-0.5 block text-xs text-muted">
+                  {goal.category}
+                </span>
+              </span>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                className={`mt-0.5 shrink-0 text-muted transition-transform duration-200 ${
+                  isOpen ? "rotate-180" : ""
+                }`}
+              >
+                <path
+                  d="m6 9 6 6 6-6"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+              <span>
+                <span className="font-medium text-ink">
+                  {moneyFormatter.format(goal.targetAmount)}
+                </span>{" "}
+                target
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>
+                <span className="font-medium text-ink">
+                  {moneyFormatter.format(goal.savedAmount)}
+                </span>{" "}
+                saved
+              </span>
             </p>
+
             <div>
-              <ProgressLine parsent={percent} />
+              <ProgressLine parsent={goal.progress} />
             </div>
-            <div>
-              {goal.status === "Ongoing" ? (
-                <div className="text-[#00B894] bg-[#DCFCE7] rounded-[20px] text-[8px] tracking-tight w-[57px] text-center py-[4px]">
-                  Ongoing
-                </div>
-              ) : (
-                <div className="text-[#fff] bg-[#22C55E] rounded-[20px] text-[8px] tracking-tight w-[57px] text-center py-[4px]">
-                  Completed
-                </div>
-              )}
+
+            <div className="flex items-center justify-between gap-2">
+              <span
+                className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-medium ${
+                  goal.status === "Ongoing"
+                    ? "bg-brand-soft text-[#047857]"
+                    : "bg-success text-white"
+                }`}
+              >
+                {goal.status}
+              </span>
+              <span className="text-xs text-muted">
+                Due {dayjs(goal.endDate).format("DD MMM YYYY")}
+              </span>
             </div>
+
             <div
-              onClick={(e) => e.stopPropagation()}
-              className={`transition-all duration-300 ease-in-out overflow-hidden ${
-                isCurrentActive
-                  ? "max-h-40 opacity-100 mt-[4px]"
-                  : "max-h-0 opacity-0"
+              id={detailsId}
+              aria-hidden={!isOpen}
+              inert={!isOpen}
+              className={`grid transition-[grid-template-rows] duration-300 ${
+                isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
               }`}
             >
-              <div className="pt-[4px]">
-                <p className="text-sm font-semibold tracking-tight text-left pb-3">
-                  By {dayjs(goal.endDate).format("DD MMM YYYY")}
-                </p>
-                <ButtonActions idRecord={goal.idRecord} typeButton="goal" />
+              <div className="min-h-0 overflow-hidden">
+                <div className="flex items-center justify-end gap-2 border-t border-line pt-3">
+                  <span className="mr-auto text-xs text-muted">
+                    Manage this goal
+                  </span>
+                  <ButtonActions
+                    idRecord={goal.idRecord}
+                    entity="goal"
+                  />
+                </div>
               </div>
             </div>
-          </div>
+          </article>
         );
       })}
     </>

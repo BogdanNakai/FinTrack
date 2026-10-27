@@ -1,34 +1,30 @@
+import { Link } from "react-router-dom";
+
+const legalLinks = [
+  { label: "Privacy Policy", to: "/privacy" },
+  { label: "Terms of Use", to: "/terms" },
+  { label: "Contact", to: "/contact" },
+];
+
 const Copyright = () => {
   return (
-    <section className="border-t border-[#e2e8f0]">
-      <div className="copyright__container">
-        <div className="flex justify-between items-center py-[23px] text-[#64748B] ">
-          <p className="text-[12px]">© 2025 FinTrack. All rights reserved.</p>
-          <ul className="flex gap-2.5">
-            <li>
-              <a
-                href=""
-                className="block p-[10.4px] text-[14px] transition duration-200 hover:text-[#64748b81] focus:text-[#64748b81] active:scale-[0.9] "
-              >
-                Privacy Policy
-              </a>
-            </li>
-            <li>
-              <a
-                href=""
-                className="block p-[10.4px] text-[14px] transition duration-200 hover:text-[#64748b81] focus:text-[#64748b81] active:scale-[0.9]"
-              >
-                Terms of Use
-              </a>
-            </li>
-            <li>
-              <a
-                href=""
-                className="block p-[10.4px] text-[14px] transition duration-200 hover:text-[#64748b81] focus:text-[#64748b81] active:scale-[0.9]"
-              >
-                Contact
-              </a>
-            </li>
+    <section className="border-t border-line bg-white">
+      <div className="mx-auto w-full max-w-[1200px] px-4">
+        <div className="flex flex-col items-center justify-between gap-2 py-5 text-muted sm:flex-row">
+          <p className="text-xs">
+            © {new Date().getFullYear()} FinTrack. All rights reserved.
+          </p>
+          <ul className="flex flex-wrap items-center justify-center gap-1">
+            {legalLinks.map((link) => (
+              <li key={link.to}>
+                <Link
+                  to={link.to}
+                  className="block rounded px-3 py-2 text-sm transition duration-200 hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

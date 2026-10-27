@@ -1,17 +1,17 @@
-interface ISeriesData {
+export interface ISeriesData {
   data: (number | null)[];
   label: string;
   color: string;
 }
 
 export interface ILineDiagram {
-  pData: (number | null)[];
-  uData: (number | null)[];
+  labels: string[];
   seriesData: ISeriesData[];
   title?: string;
+  subtitle?: string;
 }
 
-type InfoCategoryItem = {
+export type InfoCategoryItem = {
   label: string;
   value: number;
   color: string;
@@ -23,3 +23,9 @@ export type MyComponentProps = {
   title: string;
   text?: string;
 };
+
+export interface IBarChartItem {
+  label: string;
+  value: number;
+  color?: string;
+}

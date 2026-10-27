@@ -1,13 +1,25 @@
-import type { IBudgetForm } from "@/types/budget.type";
-import type { ITransactionForm } from "@/types/transaction.types";
+import type { ModalEntity } from "@/context/Context.type";
 
 export interface IButtonProps {
   type?: "submit" | "reset" | "button";
   textButton?: string;
   link?: string;
-  isValid?: boolean;
+  disabled?: boolean;
+  loading?: boolean;
+  onClick?: () => void;
 }
 
 export interface IButtonPaginations {
   quantityCount: number;
+  currentPage: number;
+  onPageChange: (page: number) => void;
+}
+
+export interface IButtonActionsProps {
+  idRecord: string;
+  entity: ModalEntity;
+}
+
+export interface IButtonPrimaryActionsProps extends IButtonProps {
+  entity: ModalEntity;
 }

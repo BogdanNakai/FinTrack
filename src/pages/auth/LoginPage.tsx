@@ -4,7 +4,7 @@ import Login from "@/features/auth/components/Login";
 const LoginPage = () => {
   return (
     <>
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="min-[768px]:flex overflow-hidden h-full">
           <Login />
         </section>

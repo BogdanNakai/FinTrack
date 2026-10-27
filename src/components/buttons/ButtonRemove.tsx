@@ -1,37 +1,17 @@
-import { ModalContext } from "@/context/ModalContexnt/useModalContext";
 import type { IButtonProps } from "./Buttons.type";
-import { useContext } from "react";
-import { useActions } from "@/hooks/useActions";
 
-const ButtonRemove = ({ textButton }: IButtonProps) => {
-  const { deleteTransaction, deleteBudget, deleteGoal } = useActions();
-  const { idRecord, setOpenModalMessageDelete, blockScroll, deleteTarget } =
-    useContext(ModalContext);
+interface IButtonRemoveProps extends IButtonProps {
+  onClick?: () => void;
+}
 
-  return (
-    <>
-      <div>
-        <button
-          type="button"
-          className="block tracking-[0.02em] px-[20px] box-border min-h-[40px] min-w-[120px] bg-[#EF4444] text-[16px] text-[#FFFFFF] rounded-[8px] hover:bg-[#f87171] active:scale-[0.95] transition duration-150"
-          onClick={() => {
-            deleteTarget === "budget"
-              ? deleteBudget(idRecord)
-              : deleteTarget === "transaction"
-                ? deleteTransaction(idRecord)
-                : deleteTarget === "goal"
-                  ? deleteGoal(idRecord)
-                  : null;
-
-            setOpenModalMessageDelete(false);
-            blockScroll();
-          }}
-        >
-          {textButton}
-        </button>
-      </div>
-    </>
-  );
-};
+const ButtonRemove = ({ textButton, onClick }: IButtonRemoveProps) => (
+  <button
+    type="button"
+    onClick={onClick}
+    className="box-border block min-h-11 min-w-30 rounded-lg bg-[#DC2626] px-5 text-sm font-medium tracking-[0.02em] text-white transition duration-150 hover:bg-[#b91c1c] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] focus-visible:ring-offset-2 active:scale-[0.98]"
+  >
+    {textButton}
+  </button>
+);
 
 export default ButtonRemove;

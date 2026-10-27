@@ -1,77 +1,84 @@
 import type { IBudgetForm } from "@/types/budget.type";
-import type { TCategory } from "@/types/category.type";
-import type { IGoalForm } from "@/types/goals.types";
+import type { TCategory, TDateRange, TSortOption, TTimePeriod } from "@/types/category.type";
+import type { IGoalWithProgress } from "@/utils/goals";
 import type { ITransactionForm } from "@/types/transaction.types";
 
-export interface IModalProps {
-  openModal: boolean;
-  setOpenModal: (isOpen: boolean) => void;
-  blockScroll: () => void;
-  openModalMessageSuccess: boolean;
-  setOpenModalMessageSuccess: (isOpen: boolean) => void;
-  openModalMessageFailed: boolean;
-  setOpenModalMessageFailed: (isOpen: boolean) => void;
-  openModalMessageDelete: boolean;
-  setOpenModalMessageDelete: (isOpen: boolean) => void;
-  idRecord: string;
-  setIdTransaction: (id: string) => void;
-  openModalChanges: boolean;
-  setOpenModalChanges: (isOpen: boolean) => void;
-  curentRecardsList: number;
-  setCurentRecardsList: (isOpen: number) => void;
-  deleteTarget: string;
-  setDeleteTarget: (isOpen: string) => void;
+export type ModalEntity = "transaction" | "budget" | "goal";
+
+export type ModalMode = "add" | "edit";
+
+export type NotificationType = "success" | "failed";
+
+export interface INotification {
+  type: NotificationType;
+  text: string;
+}
+
+export interface IModalContextValue {
+  entity: ModalEntity | null;
+  mode: ModalMode;
+  editId: string;
+  deleteEntity: ModalEntity | null;
+  deleteId: string;
+  notification: INotification | null;
+  openAddModal: (entity: ModalEntity) => void;
+  openEditModal: (entity: ModalEntity, idRecord: string) => void;
+  closeModal: () => void;
+  openDeleteModal: (entity: ModalEntity, idRecord: string) => void;
+  closeDeleteModal: () => void;
+  showNotification: (type: NotificationType, text: string) => void;
+  dismissNotification: () => void;
 }
 
 export interface ITransactionContext {
   transactions: ITransactionForm[];
   resultTransactions: ITransactionForm[];
-  dateRange: string;
+  dateRange: TDateRange;
   transactionType: string;
-  sortPrice: string;
-  setTransactionType: (isOpen: string) => void;
-  setDateRange: (isOpen: string) => void;
-  setSortPrice: (isOpen: string) => void;
+  sortOption: TSortOption;
+  setTransactionType: (value: string) => void;
+  setDateRange: (value: TDateRange) => void;
+  setSortOption: (value: TSortOption) => void;
 }
 
 export interface IBudgetContext {
-  resultFilterListBurget: IBudgetForm[];
+  allBudgets: IBudgetForm[];
+  resultFilterListBudget: IBudgetForm[];
   category: string;
-  setCategory: (isOpen: string) => void;
+  setCategory: (value: string) => void;
   month: string;
-  setMonth: (isOpen: string) => void;
+  setMonth: (value: string) => void;
   totalBudgetAmountMonth: {
-    [key: string]: number;
+    totalBudget: number;
+    totalSpent: number;
   };
   totalBudgetAmountLastMonth: {
-    [key: string]: number;
+    totalBudget: number;
+    totalSpent: number;
   };
 }
 
 export interface IGoalContext {
-  goals: IGoalForm[];
-  goalsResult: IGoalForm[];
-  timePeriod: string;
-  setTimePeriod: (isOpen: string) => void;
+  goals: IGoalWithProgress[];
+  goalsResult: IGoalWithProgress[];
+  timePeriod: TTimePeriod;
+  setTimePeriod: (value: TTimePeriod) => void;
   goalStatus: string;
-  setGoalStatus: (isOpen: string) => void;
+  setGoalStatus: (value: string) => void;
 }
 
 export type ContextProviderProps = {
   children: React.ReactNode;
 };
 
-export type TGetResultListBudge = (
-  listBudgets: IBudgetForm[],
+export type TGetResultListBudget = (
+  budgets: IBudgetForm[],
   spendByCategory: Partial<Record<TCategory, number>>,
   month: string,
+  category: string,
 ) => IBudgetForm[];
 
-export type TGetTotalSumBudget = (listBudgetlistBudget: IBudgetForm[]) => {
+export type TGetTotalSumBudget = (budgets: IBudgetForm[]) => {
   totalBudget: number;
   totalSpent: number;
 };
-
-export type TGetTotalSpentTransactions = (
-  month: string,
-) => Partial<Record<TCategory, number>>;

@@ -1,38 +1,53 @@
-import { getCategoryLabel, moneyFormatter } from "@/context/AppContext";
-import { TransactionContext } from "@/context/TransactionsContext/useTransactionsContext";
-import { useContext } from "react";
+import { useMoneyFormatter } from "@/hooks/useMoney";
+import type { ITransactionForm } from "@/types/transaction.types";
+import dayjs from "dayjs";
 
-const ItemTableRecent = () => {
-  const { transactions } = useContext(TransactionContext);
+interface IItemTableRecentProps {
+  transactions: ITransactionForm[];
+}
+
+const ItemTableRecent = ({ transactions }: IItemTableRecentProps) => {
+  const moneyFormatter = useMoneyFormatter();
 
   return (
     <>
-      {transactions.toReversed().map((e, i) =>
-        i < 5 ? (
+      {transactions.map((transaction) => {
+        const isExpense = transaction.type === "Expense";
+
+        return (
           <div
-            key={i}
-            className="flex justify-start items-start flex-grow-0 flex-shrink-0 relative py-2.5 bg-white hover:bg-[#F2F7FF] border-t-0 border-r-0 border-b-[0.4px] border-l-0 border-slate-500"
+            key={transaction.idRecord}
+            role="row"
+            className="flex items-center border-b border-line px-3 py-3 transition-colors last:border-b-0 hover:bg-[#f8fafc]"
           >
-            <p className="flex-[0_0_36.84%] text-sm text-center text-slate-800">
-              {e.description.slice(0, 20) + "..."}
+            <p
+              role="cell"
+              className="flex-[0_0_36.84%] min-w-0 truncate pr-3 text-sm text-ink"
+              title={transaction.description}
+            >
+              {transaction.description}
             </p>
-            <p className="flex-[0_0_23.68%] text-sm text-center text-slate-800">
-              {getCategoryLabel(e.category)}
+            <p
+              role="cell"
+              className="flex-[0_0_23.68%] truncate pr-3 text-sm text-muted"
+            >
+              {transaction.category}
             </p>
-            <p className="flex-[0_0_23.68%] text-sm text-center text-slate-800">
-              {new Date(e.date).toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "short",
-                year: "numeric",
-              })}
+            <p role="cell" className="flex-[0_0_23.68%] text-sm text-muted">
+              {dayjs(transaction.date).format("D MMM YYYY")}
             </p>
-            <p className="flex-[0_0_18.42%] text-sm text-center text-slate-800">
-              {e.type === "Expense" ? "-" : null}
-              {moneyFormatter.format(e.amount)}
+            <p
+              role="cell"
+              className={`flex-[0_0_18.42%] text-right text-sm font-medium tabular-nums ${
+                isExpense ? "text-[#b91c1c]" : "text-[#047857]"
+              }`}
+            >
+              {isExpense ? "−" : "+"}
+              {moneyFormatter.format(transaction.amount)}
             </p>
           </div>
-        ) : null,
-      )}
+        );
+      })}
     </>
   );
 };

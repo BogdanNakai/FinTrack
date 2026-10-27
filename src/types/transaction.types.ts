@@ -1,4 +1,4 @@
-import type { TCategory, TType } from "./category.type";
+import type { TCategory, TCurrency, TType } from "./category.type";
 
 export interface ITransactionForm {
   description: string;
@@ -7,7 +7,7 @@ export interface ITransactionForm {
   amount: number;
   type: TType;
   idUser: string;
-  valute: string;
+  currency: TCurrency;
   idRecord: string;
 }
 

@@ -1,15 +1,14 @@
 import type { IButtonProps } from "./Buttons.type";
 
-const ButtonChanges = ({ textButton }: IButtonProps) => {
+const ButtonChanges = ({ textButton, onClick }: IButtonProps) => {
   return (
-    <div>
-      <button
-        type="button"
-        className="block bg-[#E2E8F0] tracking-[0.02em] px-5 box-border min-h-10 min-w-30 text-[16px] text-[#1E293B] rounded-lg hover:bg-[#f8fafc] active:scale-[0.95] transition duration-150 border border-[#e2e8f0]"
-      >
-        {textButton}
-      </button>
-    </div>
+    <button
+      type="button"
+      onClick={onClick}
+      className="block min-h-11 min-w-30 rounded-lg border border-line bg-[#e2e8f0] px-5 text-sm font-medium tracking-[0.02em] text-ink transition duration-150 hover:bg-[#f1f5f9] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 active:scale-[0.98]"
+    >
+      {textButton}
+    </button>
   );
 };
 

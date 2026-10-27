@@ -1,35 +1,32 @@
 .menu {
-
-	// .menu__icon
-	&__icon {}
-
-	// .menu__body
 	&__body {
 		@media (max-width: 768px) {
 			position: fixed;
+			z-index: 20;
 			width: 100%;
 			height: 100%;
 			left: -100%;
-			top: 0px;
+			top: 0;
 			overflow: auto;
-
-			transition: left 0.3s;
+			visibility: hidden;
+			transition: left 0.3s, visibility 0.3s;
 
 			&::before {
 				content: "";
 				position: fixed;
+				z-index: 21;
 				width: 100%;
 				height: 70px;
 				left: -100%;
 				top: 0;
 				transition: left 0.3s;
-				z-index: 6;
 				box-shadow: 0 2px 10px 0 rgba(2, 6, 23, 0.06);
 				background: #ffffff;
 			}
 
 			[data-fls-menu-open] & {
 				left: 0;
+				visibility: visible;
 
 				&::before {
 					left: 0;
@@ -38,7 +35,6 @@
 		}
 	}
 
-	// .menu__list
 	&__list {
 		@media (max-width: 768px) {
 			padding: 80px 0 0 0;
@@ -49,19 +45,18 @@
 		}
 	}
 
-	// .menu__item
 	&__item {
 		display: block;
 		width: 100%;
 	}
 
-	// .menu__link
 	&__link {
 		position: relative;
 		display: flex;
 		justify-content: center;
-		transition: all 0.3s ease;
-		color: #64748B;
+		transition: color 0.2s ease;
+		color: var(--color-muted);
+		border-radius: 6px;
 
 		@media (max-width: 768px) {
 			width: 100%;
@@ -70,7 +65,7 @@
 		}
 
 		&::after {
-			content: '';
+			content: "";
 			position: absolute;
 			bottom: 9px;
 			width: 0%;
@@ -78,59 +73,61 @@
 		}
 
 		&:hover {
-			color: #00deb2;
+			color: var(--color-brand);
 
 			&::after {
 				transition: width 0.3s;
 				width: 80%;
-				background: #00deb2;
+				background: var(--color-brand);
 			}
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--color-brand);
+			outline-offset: 2px;
 		}
 	}
 
 	&__link-active {
-		color: #00b894;
+		color: var(--color-brand);
 
 		&::after {
 			width: 80%;
-			background: #00d3a9;
+			background: var(--color-brand);
 		}
 	}
 }
 
-//Burger Icon
 .icon-menu {
 	display: none;
 
 	@media (max-width: 768px) {
 		display: block;
 		position: relative;
-		width: 25px;
-		height: 16px;
-		z-index: 5;
-
-		@media (any-hover: none) {
-			cursor: default;
-		}
+		z-index: 22;
+		width: 44px;
+		height: 44px;
+		flex: 0 0 44px;
 
 		span,
 		&::before,
 		&::after {
 			content: "";
-			transition: all 0.3s ease 0s;
-			right: 0;
 			position: absolute;
-			width: 100%;
+			left: 50%;
+			width: 25px;
+			margin-left: -12.5px;
 			height: 2px;
-			background-color: #64748B;
+			background-color: var(--color-muted);
+			transition: transform 0.3s ease, opacity 0.3s ease;
 		}
 
 		&::before {
-			top: 0;
+			top: 12px;
 		}
 
 		&::after {
-			bottom: 0;
+			bottom: 12px;
 		}
 
 		span {
@@ -139,11 +136,8 @@
 
 		[data-fls-menu-open] & {
 			span {
-				width: 0;
+				opacity: 0;
 			}
-
-			&::before,
-			&::after {}
 
 			&::before {
 				top: calc(50% - 1px);

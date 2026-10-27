@@ -1,49 +1,95 @@
-import { ModalContext } from "@/context/ModalContexnt/useModalContext";
 import type { IButtonPaginations } from "./Buttons.type";
-import { useContext } from "react";
 
-const ButtonsActionsList = ({ quantityCount }: IButtonPaginations) => {
-  const quantityCountArray = Array.from(
-    { length: quantityCount },
-    (_, index) => index + 1,
-  );
-  const { curentRecardsList, setCurentRecardsList } = useContext(ModalContext);
+type TPageItem = number | "ellipsis-start" | "ellipsis-end";
+
+const getPageItems = (currentPage: number, quantityCount: number): TPageItem[] => {
+  if (quantityCount <= 7) {
+    return Array.from({ length: quantityCount }, (_, index) => index + 1);
+  }
+
+  const items: TPageItem[] = [1];
+  const start = Math.max(2, Math.min(currentPage - 1, quantityCount - 3));
+  const end = Math.min(quantityCount - 1, Math.max(currentPage + 1, 4));
+
+  if (start > 2) {
+    items.push("ellipsis-start");
+  }
+
+  for (let page = start; page <= end; page += 1) {
+    items.push(page);
+  }
+
+  if (end < quantityCount - 1) {
+    items.push("ellipsis-end");
+  }
+
+  items.push(quantityCount);
+
+  return items;
+};
+
+const baseButton =
+  "flex h-11 min-w-11 items-center justify-center rounded-lg border border-line bg-white px-3 text-sm font-medium text-ink transition duration-150 hover:bg-brand hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white disabled:hover:text-ink";
+
+const ButtonsActionsList = ({
+  quantityCount,
+  currentPage,
+  onPageChange,
+}: IButtonPaginations) => {
+  if (quantityCount <= 1) return null;
+
+  const pageItems = getPageItems(currentPage, quantityCount);
 
   return (
-    <>
-      {quantityCount > 1 ? (
-        <div className="flex flex-wrap items-center justify-center gap-[12px] py-[6px]">
+    <nav
+      aria-label="Pagination"
+      className="flex flex-wrap items-center justify-center gap-2 py-1.5"
+    >
+      <button
+        type="button"
+        disabled={currentPage <= 1}
+        onClick={() => onPageChange(Math.max(1, currentPage - 1))}
+        className={baseButton}
+      >
+        Prev
+      </button>
+      {pageItems.map((item) =>
+        typeof item === "number" ? (
           <button
-            onClick={() => {
-              if (curentRecardsList >= 2) {
-                return setCurentRecardsList(curentRecardsList - 1);
-              }
-            }}
-            className="bg-[#fff] p-[10px] text-[#1E293B] font-medium text-[14px] border border-[#143a6c]/[0.04] rounded-[8px] w-[51px] h-[36px] flex items-center justify-center hover:text-[#fff] hover:bg-[#00DCA0] active:scale-[0.95] active:bg-[#BEEBD8] transition duration-150 focus:text-[#fff] focus:bg-[#00DCA0]"
+            key={item}
+            type="button"
+            aria-current={item === currentPage ? "page" : undefined}
+            aria-label={`Page ${item}`}
+            onClick={() => onPageChange(item)}
+            className={`${baseButton} ${
+              item === currentPage
+                ? "border-brand bg-brand text-white hover:bg-brand"
+                : ""
+            }`}
           >
-            Prev
+            {item}
           </button>
-          {quantityCountArray.map((i) => (
-            <button
-              key={i}
-              onClick={() => setCurentRecardsList(i)}
-              className="bg-[#ffffff] p-[10px] text-[#1E293B] font-medium text-[14px] border border-[#143a6c]/[0.04] rounded-[8px] w-[36px] h-[36px] flex items-center justify-center hover:text-[#fff] hover:bg-[#00DCA0] active:scale-[0.95] active:bg-[#BEEBD8] focus:bg-[#00B894] transition duration-150 focus:text-[#fff] focus:bg-[#00DCA0]"
-            >
-              {i}
-            </button>
-          ))}
-          <button
-            onClick={() => {
-              if (curentRecardsList < quantityCountArray.length)
-                return setCurentRecardsList(curentRecardsList + 1);
-            }}
-            className="bg-[#fff] p-[10px] text-[#1E293B] font-medium text-[14px] border border-[#143a6c]/[0.04] rounded-[8px] w-[51px] h-[36px] flex items-center justify-center hover:text-[#fff] hover:bg-[#00DCA0] active:scale-[0.95] active:bg-[#BEEBD8] transition duration-150 focus:text-[#fff] focus:bg-[#00DCA0]"
+        ) : (
+          <span
+            key={item}
+            aria-hidden="true"
+            className="flex h-11 w-6 items-center justify-center text-sm text-muted"
           >
-            Next
-          </button>
-        </div>
-      ) : null}
-    </>
+            …
+          </span>
+        ),
+      )}
+      <button
+        type="button"
+        disabled={currentPage >= quantityCount}
+        onClick={() =>
+          onPageChange(Math.min(quantityCount, currentPage + 1))
+        }
+        className={baseButton}
+      >
+        Next
+      </button>
+    </nav>
   );
 };
 

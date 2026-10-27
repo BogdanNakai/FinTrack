@@ -1,28 +1,62 @@
+import type { ITransactionForm } from "@/types/transaction.types";
 import ItemTableTransaction from "./ItemTableTransaction";
 
-const TableTransaction = () => {
+interface ITableTransactionProps {
+  transactions: ITransactionForm[];
+  currentPage: number;
+}
+
+const TableTransaction = ({
+  transactions,
+  currentPage,
+}: ITableTransactionProps) => {
   return (
-    <>
-      <div className="">
-        <div className="bg-[#E6E6E6] text-[#64748B] flex justify-center items-center gap-[16px] max-h-[56px] h-[56px] px-[10px]">
-          <div className="text-[14px] font-medium flex-[0_1_10%]">Date</div>
-          <div className="text-[14px] font-medium flex-[0_1_18.3%]">
-            Category
-          </div>
-          <div className="text-[14px] font-medium flex-[0_1_24.5%]">
-            Description
-          </div>
-          <div className="text-[14px] font-medium flex-[0_1_11.6%]">Amount</div>
-          <div className="text-[14px] font-medium flex-[0_1_8.3%] text-center">
-            Type
-          </div>
-          <div className="text-[14px] font-medium flex-[0_1_8.3%] text-center">
-            Actions
-          </div>
+    <div role="table" aria-label="Transactions">
+      <div
+        role="row"
+        className="flex h-14 items-center gap-4 border-b border-line bg-[#f1f5f9] px-4 text-muted"
+      >
+        <div
+          role="columnheader"
+          className="flex-[0_1_10%] text-sm font-medium"
+        >
+          Date
         </div>
-        <ItemTableTransaction />
+        <div
+          role="columnheader"
+          className="flex-[0_1_18.3%] text-sm font-medium"
+        >
+          Category
+        </div>
+        <div
+          role="columnheader"
+          className="flex-[0_1_24.5%] text-sm font-medium"
+        >
+          Description
+        </div>
+        <div
+          role="columnheader"
+          className="flex-[0_1_11.6%] text-right text-sm font-medium"
+        >
+          Amount
+        </div>
+        <div
+          role="columnheader"
+          className="flex-[0_1_8.3%] text-center text-sm font-medium"
+        >
+          Type
+        </div>
+        <div
+          role="columnheader"
+          className="flex-[0_1_8.3%] text-center text-sm font-medium"
+        >
+          Actions
+        </div>
       </div>
-    </>
+      <div key={currentPage}>
+        <ItemTableTransaction transactions={transactions} />
+      </div>
+    </div>
   );
 };
 

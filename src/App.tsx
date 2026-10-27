@@ -1,38 +1,29 @@
 import "@/css/index.css";
-import type { FC } from "react";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
+import { useEffect, type FC } from "react";
+import { useLocation } from "react-router-dom";
 import RoutesComponent from "./routes/Routes";
-import type {} from "@mui/x-date-pickers/themeAugmentation";
-import { fieldStyles } from "./components/form/fieldStyles";
 
-const theme = createTheme({
-  palette: {
-    primary: { main: "#00B894" },
-  },
-  typography: {
-    fontFamily: '"Inter", sans-serif',
-  },
-  components: {
-    MuiFormControl: {
-      defaultProps: { size: "small", fullWidth: true },
-      styleOverrides: { root: fieldStyles },
-    },
-    MuiTextField: {
-      defaultProps: { size: "small", fullWidth: true, variant: "outlined" },
-    },
-    MuiPickersTextField: {
-      defaultProps: { size: "small", fullWidth: true },
-      styleOverrides: { root: fieldStyles },
-    },
-  },
-});
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
 
-const App: FC = () => {
-  return (
-    <ThemeProvider theme={theme}>
-      <RoutesComponent />
-    </ThemeProvider>
-  );
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+
+    const main = document.getElementById("main-content");
+    main?.focus({ preventScroll: true });
+  }, [pathname]);
+
+  return null;
 };
+
+const App: FC = () => (
+  <>
+    <ScrollToTop />
+    <a href="#main-content" className="skip-link">
+      Skip to content
+    </a>
+    <RoutesComponent />
+  </>
+);
 
 export default App;
