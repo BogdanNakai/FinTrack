@@ -1,6 +1,7 @@
 import ButtonActions from "@/components/buttons/ButtonActions";
 import ProgressLine from "@/components/ui/progressLine/ProgressLine";
 import { GoalContext } from "@/context/GoalContext/useGoalsContext";
+import { ModalContext } from "@/context/ModalContext/useModalContext";
 import { useMoneyFormatter } from "@/hooks/useMoney";
 import dayjs from "dayjs";
 import { useContext, useId, useState } from "react";
@@ -8,6 +9,7 @@ import { useContext, useId, useState } from "react";
 const GoalCard = () => {
   const moneyFormatter = useMoneyFormatter();
   const { goalsResult } = useContext(GoalContext);
+  const { openEditModal } = useContext(ModalContext);
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
   const baseId = useId();
 
@@ -31,7 +33,7 @@ const GoalCard = () => {
               onClick={() => toggleCard(goal.idRecord)}
               aria-expanded={isOpen}
               aria-controls={detailsId}
-              className="flex w-full items-start justify-between gap-3 rounded-lg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              className="flex w-full items-start justify-between gap-3 rounded-lg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-strong"
             >
               <span className="min-w-0">
                 <span className="block truncate text-base font-semibold text-ink">
@@ -83,7 +85,7 @@ const GoalCard = () => {
 
             <div className="flex items-center justify-between gap-2">
               <span
-                className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-medium ${
+                className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${
                   goal.status === "Ongoing"
                     ? "bg-brand-soft text-[#047857]"
                     : "bg-success text-white"
@@ -105,10 +107,14 @@ const GoalCard = () => {
               }`}
             >
               <div className="min-h-0 overflow-hidden">
-                <div className="flex items-center justify-end gap-2 border-t border-line pt-3">
-                  <span className="mr-auto text-xs text-muted">
-                    Manage this goal
-                  </span>
+                <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3">
+                  <button
+                    type="button"
+                    onClick={() => openEditModal("goalFunds", goal.idRecord)}
+                    className="mr-auto inline-flex min-h-11 items-center rounded-lg border border-line bg-white px-3 text-sm font-medium text-ink transition hover:bg-[#f8fafc] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-strong focus-visible:ring-offset-2"
+                  >
+                    Add funds
+                  </button>
                   <ButtonActions
                     idRecord={goal.idRecord}
                     entity="goal"

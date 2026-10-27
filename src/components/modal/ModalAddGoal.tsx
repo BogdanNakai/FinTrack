@@ -1,4 +1,4 @@
-import { categoryOptions, goalStatusOptions } from "@/constants/app";
+import { categoryOptions } from "@/constants/app";
 import ButtonPrimary from "../buttons/ButtonPrimary";
 import ButtonSecondary from "../buttons/ButtonSecondary";
 import InputData from "../form/InputData";
@@ -155,13 +155,6 @@ const ModalAddGoal = () => {
           label="Category"
           control={control}
           errors={errors.category}
-        />
-        <SelectForm
-          options={goalStatusOptions}
-          name="status"
-          label="Status"
-          control={control}
-          errors={errors.status}
         />
         <div className="flex items-center justify-end gap-3 pt-1">
           <ButtonSecondary type="button" textButton="Cancel" />

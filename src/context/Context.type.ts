@@ -3,7 +3,7 @@ import type { TCategory, TDateRange, TSortOption, TTimePeriod } from "@/types/ca
 import type { IGoalWithProgress } from "@/utils/goals";
 import type { ITransactionForm } from "@/types/transaction.types";
 
-export type ModalEntity = "transaction" | "budget" | "goal";
+export type ModalEntity = "transaction" | "budget" | "goal" | "goalFunds";
 
 export type ModalMode = "add" | "edit";
 

@@ -9,6 +9,7 @@ const entityLabels = {
   transaction: { title: "Transaction", text: "transaction" },
   budget: { title: "Budget", text: "budget" },
   goal: { title: "Goal", text: "goal" },
+  goalFunds: { title: "Goal", text: "goal" },
 } as const;
 
 const DeleteConfirmModal = () => {

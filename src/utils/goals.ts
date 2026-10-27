@@ -14,8 +14,8 @@ export interface IGoalWithProgress extends IGoalForm {
 export const getGoalSavedAmount = (
   goal: IGoalForm,
   transactions: ITransactionForm[],
-): number =>
-  transactions
+): number => {
+  const autoSaved = transactions
     .filter(
       (transaction) =>
         transaction.type === "Income" &&
@@ -29,11 +29,14 @@ export const getGoalSavedAmount = (
     )
     .reduce((total, transaction) => total + transaction.amount, 0);
 
+  return goal.savedAmount + autoSaved;
+};
+
 export const getGoalStatus = (
   goal: IGoalForm,
   savedAmount: number,
 ): TStatusGoal =>
-  goal.status === "Completed" || savedAmount >= goal.targetAmount
+  goal.targetAmount > 0 && savedAmount >= goal.targetAmount
     ? "Completed"
     : "Ongoing";
 
