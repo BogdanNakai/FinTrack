@@ -79,24 +79,19 @@ const BudgetProvider = ({ children }: ContextProviderProps) => {
     () => getResultListBudget(allBudgets, spentByCategory, month, category),
     [allBudgets, spentByCategory, month, category],
   );
-  const resultFilterListBudgetLastMonth = useMemo(
-    () =>
-      getResultListBudget(
-        allBudgets,
-        spentByCategoryLastMonth,
-        lastMonth,
-        category,
-      ),
-    [allBudgets, spentByCategoryLastMonth, lastMonth, category],
-  );
-
   const totalBudgetAmountMonth = useMemo(
     () => getTotalSumBudget(resultFilterListBudget),
     [resultFilterListBudget],
   );
   const totalBudgetAmountLastMonth = useMemo(
-    () => getTotalSumBudget(resultFilterListBudgetLastMonth),
-    [resultFilterListBudgetLastMonth],
+    () =>
+      getTotalSumBudget(
+        resultFilterListBudget.map((budget) => ({
+          ...budget,
+          budgetSpent: spentByCategoryLastMonth[budget.category] ?? 0,
+        })),
+      ),
+    [resultFilterListBudget, spentByCategoryLastMonth],
   );
 
   const value = useMemo<IBudgetContext>(
