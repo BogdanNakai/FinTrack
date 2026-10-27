@@ -10,6 +10,8 @@
 
   --color-brand: #00b894;
   --color-brand-hover: #00c9a2;
+  --color-brand-strong: #047857;
+  --color-brand-line: #00a383;
   --color-brand-soft: #dcfce7;
   --color-ink: #1e293b;
   --color-muted: #64748b;
@@ -71,7 +73,7 @@ main:focus {
   top: -60px;
   z-index: 200;
   border-radius: 8px;
-  background: var(--color-brand);
+  background: var(--color-brand-strong);
   padding: 10px 16px;
   color: #fff;
   font-size: 14px;

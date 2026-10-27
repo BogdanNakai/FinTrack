@@ -73,27 +73,27 @@
 		}
 
 		&:hover {
-			color: var(--color-brand);
+			color: var(--color-brand-strong);
 
 			&::after {
 				transition: width 0.3s;
 				width: 80%;
-				background: var(--color-brand);
+				background: var(--color-brand-strong);
 			}
 		}
 
 		&:focus-visible {
-			outline: 2px solid var(--color-brand);
+			outline: 2px solid var(--color-brand-strong);
 			outline-offset: 2px;
 		}
 	}
 
 	&__link-active {
-		color: var(--color-brand);
+		color: var(--color-brand-strong);
 
 		&::after {
 			width: 80%;
-			background: var(--color-brand);
+			background: var(--color-brand-strong);
 		}
 	}
 }

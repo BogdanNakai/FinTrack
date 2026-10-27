@@ -36,7 +36,7 @@ const GoalProgressCard = () => {
             },
           ]}
           series={[
-            { dataKey: "saved", label: "Saved", color: "#00B894" },
+            { dataKey: "saved", label: "Saved", color: "#00A383" },
             {
               dataKey: "remaining",
               label: "Remaining",

@@ -16,7 +16,7 @@ const UserInfo = () => {
     <>
       <div className="card flex w-full max-w-[400px] flex-col items-center gap-5 p-6">
         <div className="flex flex-col items-center gap-3 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand text-2xl font-semibold uppercase text-white">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-strong text-2xl font-semibold uppercase text-white">
             {(user?.name ?? "U").slice(0, 1)}
           </div>
           <p className="text-lg font-semibold text-ink">

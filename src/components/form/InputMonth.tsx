@@ -66,7 +66,7 @@ const InputMonth = ({ value, onChange, onBlur, label = "Month" }: IMonthInput) =
                         color: "#64748B !important",
                       },
                       "&:hover": {
-                        backgroundColor: "#00B894 !important",
+                        backgroundColor: "#00A383 !important",
                       },
                     },
                   },

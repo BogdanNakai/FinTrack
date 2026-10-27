@@ -29,7 +29,7 @@ const getPageItems = (currentPage: number, quantityCount: number): TPageItem[] =
 };
 
 const baseButton =
-  "flex h-11 min-w-11 items-center justify-center rounded-lg border border-line bg-white px-3 text-sm font-medium text-ink transition duration-150 hover:bg-brand hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white disabled:hover:text-ink";
+  "flex h-11 min-w-11 items-center justify-center rounded-lg border border-line bg-white px-3 text-sm font-medium text-ink transition duration-150 hover:bg-brand-strong hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-strong focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white disabled:hover:text-ink";
 
 const ButtonsActionsList = ({
   quantityCount,
@@ -63,7 +63,7 @@ const ButtonsActionsList = ({
             onClick={() => onPageChange(item)}
             className={`${baseButton} ${
               item === currentPage
-                ? "border-brand bg-brand text-white hover:bg-brand"
+                ? "border-brand-strong bg-brand-strong text-white hover:bg-brand-strong"
                 : ""
             }`}
           >

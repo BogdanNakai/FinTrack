@@ -119,7 +119,7 @@ const ProfileSettingsCard = () => {
                   currency: event.target.value as IUserPreferences["currency"],
                 })
               }
-              className="min-h-11 rounded-lg border border-line bg-white px-3 text-sm text-ink transition hover:border-brand focus:outline-none focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/30"
+              className="min-h-11 rounded-lg border border-line bg-white px-3 text-sm text-ink transition hover:border-brand-strong focus:outline-none focus-visible:border-brand-strong focus-visible:ring-2 focus-visible:ring-brand-strong/30"
             >
               {currencyOptions.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -136,11 +136,11 @@ const ProfileSettingsCard = () => {
             {preferenceLabels.map((item) => (
               <label
                 key={item.key}
-                className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-line px-3 py-2.5 transition hover:border-brand/50 hover:bg-[#f8fafc]"
+                className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-line px-3 py-2.5 transition hover:border-brand-strong/50 hover:bg-[#f8fafc]"
               >
                 <input
                   type="checkbox"
-                  className="mt-0.5 h-4 w-4 shrink-0 accent-brand"
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-[#047857]"
                   checked={preferences[item.key]}
                   onChange={() => togglePreference(item.key)}
                 />

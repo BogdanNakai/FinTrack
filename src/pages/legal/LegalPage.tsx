@@ -69,7 +69,7 @@ const LegalPage = ({ page }: { page: TLegalPage }) => {
       <div className="mx-auto max-w-[800px]">
         <Link
           to="/dashboard"
-          className="inline-block pb-6 text-sm font-medium text-brand transition hover:text-brand-hover hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+          className="inline-block pb-6 text-sm font-medium text-brand-strong transition hover:text-[#065f46] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-strong focus-visible:ring-offset-2"
         >
           ← Back to dashboard
         </Link>

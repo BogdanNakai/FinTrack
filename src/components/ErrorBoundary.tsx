@@ -40,7 +40,7 @@ class ErrorBoundary extends Component<
           <button
             type="button"
             onClick={this.handleReload}
-            className="rounded-lg bg-[#00B894] px-5 py-2.5 text-[14px] text-white transition hover:bg-[#00DCA0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00B894] focus-visible:ring-offset-2"
+            className="rounded-lg bg-[#047857] px-5 py-2.5 text-[14px] text-white transition hover:bg-[#065f46] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
           >
             Reload FinTrack
           </button>

@@ -13,7 +13,7 @@ const ButtonSecondary = ({
     <button
       type={type}
       onClick={onClick ?? closeModal}
-      className="box-border flex min-h-11 min-w-30 items-center justify-center rounded-lg border border-brand px-5 text-sm font-medium tracking-[0.02em] text-brand transition duration-150 hover:bg-brand hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 active:scale-[0.98]"
+      className="box-border flex min-h-11 min-w-30 items-center justify-center rounded-lg border border-brand-strong px-5 text-sm font-medium tracking-[0.02em] text-brand-strong transition duration-150 hover:bg-brand-strong hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-strong focus-visible:ring-offset-2 active:scale-[0.98]"
     >
       {textButton}
     </button>

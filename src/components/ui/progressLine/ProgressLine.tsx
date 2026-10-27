@@ -18,12 +18,12 @@ const ProgressLine = ({ parsent }: IProgressLineProps) => {
       >
         <div
           className={`h-full rounded-full transition-[width] duration-300 ${
-            isOverBudget ? "bg-[#ef4444]" : "bg-[#00b894]"
+            isOverBudget ? "bg-[#dc2626]" : "bg-[#00a383]"
           }`}
           style={{ width: `${clamped}%` }}
         />
       </div>
-      <span className="w-9 shrink-0 text-right text-[11px] font-medium tabular-nums text-muted">
+      <span className="w-9 shrink-0 text-right text-xs font-medium tabular-nums text-muted">
         {Math.floor(parsent)}%
       </span>
     </div>

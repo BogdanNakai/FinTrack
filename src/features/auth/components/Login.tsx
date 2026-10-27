@@ -67,7 +67,7 @@ const Login = () => {
         <div className="flex justify-center">
           <Link
             to="/forgot-password"
-            className="inline-flex min-h-11 items-center rounded px-2 text-sm text-muted transition hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center rounded px-2 text-sm text-muted transition hover:text-brand-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-strong focus-visible:ring-offset-2"
           >
             Forgot your password?
           </Link>

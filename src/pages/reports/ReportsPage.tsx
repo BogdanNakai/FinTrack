@@ -146,7 +146,7 @@ const ReportsPage = () => {
                 {
                   data: monthlySeries.income,
                   label: "Income",
-                  color: "#00B894",
+                  color: "#00A383",
                 },
                 {
                   data: monthlySeries.expense,

@@ -145,7 +145,7 @@ const Modal = ({
             type="button"
             aria-label="Close dialog"
             onClick={onClose}
-            className="-m-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-2xl text-muted transition hover:bg-[#f1f5f9] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            className="-m-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-2xl text-muted transition hover:bg-[#f1f5f9] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-strong"
           >
             ×
           </button>

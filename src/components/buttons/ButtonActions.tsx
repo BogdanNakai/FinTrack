@@ -8,11 +8,11 @@ const ButtonActions = ({ idRecord, entity }: IButtonActionsProps) => {
   const { openEditModal, openDeleteModal } = useContext(ModalContext);
 
   return (
-    <span className="flex justify-start gap-1.5">
+    <span className="flex justify-start gap-2">
       <button
         type="button"
         aria-label={`Edit ${entity}`}
-        className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F5C644] transition hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1"
+        className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F5C644] transition hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-strong focus-visible:ring-offset-1"
         onClick={() => openEditModal(entity, idRecord)}
       >
         <img src={editIcon} alt="" aria-hidden="true" />
@@ -20,7 +20,7 @@ const ButtonActions = ({ idRecord, entity }: IButtonActionsProps) => {
       <button
         type="button"
         aria-label={`Delete ${entity}`}
-        className="flex h-11 w-11 items-center justify-center rounded-full bg-[#DC2626] transition hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1"
+        className="flex h-11 w-11 items-center justify-center rounded-full bg-[#DC2626] transition hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-strong focus-visible:ring-offset-1"
         onClick={() => openDeleteModal(entity, idRecord)}
       >
         <img src={deleteIcon} alt="" aria-hidden="true" />
