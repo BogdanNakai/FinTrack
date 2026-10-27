@@ -87,25 +87,25 @@ const TableRecentTransactions = () => {
               >
                 <p
                   role="columnheader"
-                  className="flex-[0_0_36.84%] text-sm font-medium text-muted"
+                  className="flex-[0_0_36%] text-sm font-medium text-muted"
                 >
                   Transaction
                 </p>
                 <p
                   role="columnheader"
-                  className="flex-[0_0_23.68%] text-sm font-medium text-muted"
+                  className="flex-[0_0_24%] text-sm font-medium text-muted"
                 >
                   Category
                 </p>
                 <p
                   role="columnheader"
-                  className="flex-[0_0_23.68%] text-sm font-medium text-muted"
+                  className="flex-[0_0_24%] text-sm font-medium text-muted"
                 >
                   Date
                 </p>
                 <p
                   role="columnheader"
-                  className="flex-[0_0_18.42%] text-right text-sm font-medium text-muted"
+                  className="flex-[0_0_16%] text-right text-sm font-medium text-muted"
                 >
                   Amount
                 </p>

@@ -22,23 +22,23 @@ const ItemTableRecent = ({ transactions }: IItemTableRecentProps) => {
           >
             <p
               role="cell"
-              className="flex-[0_0_36.84%] min-w-0 truncate pr-3 text-sm text-ink"
+              className="flex-[0_0_36%] min-w-0 truncate pr-3 text-sm text-ink"
               title={transaction.description}
             >
               {transaction.description}
             </p>
             <p
               role="cell"
-              className="flex-[0_0_23.68%] truncate pr-3 text-sm text-muted"
+              className="flex-[0_0_24%] truncate pr-3 text-sm text-muted"
             >
               {transaction.category}
             </p>
-            <p role="cell" className="flex-[0_0_23.68%] text-sm text-muted">
+            <p role="cell" className="flex-[0_0_24%] text-sm text-muted">
               {dayjs(transaction.date).format("D MMM YYYY")}
             </p>
             <p
               role="cell"
-              className={`flex-[0_0_18.42%] text-right text-sm font-medium tabular-nums ${
+              className={`flex-[0_0_16%] text-right text-sm font-medium tabular-nums ${
                 isExpense ? "text-[#b91c1c]" : "text-[#047857]"
               }`}
             >

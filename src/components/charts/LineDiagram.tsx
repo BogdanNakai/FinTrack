@@ -15,7 +15,7 @@ const LineDiagram: React.FC<ILineDiagram> = ({
   const maxNumber = values.length > 0 ? Math.max(...values) : 0;
 
   return (
-    <div className="card mx-auto w-full max-w-[560px] p-4 font-sans md:p-6">
+    <div className="card w-full p-4 font-sans md:p-6">
       <div className="flex items-start justify-between gap-2 pb-3">
         <h3 className="text-base font-semibold text-ink md:text-lg">{title}</h3>
         <p className="pt-0.5 text-xs text-muted">{subtitle}</p>
@@ -44,7 +44,7 @@ const LineDiagram: React.FC<ILineDiagram> = ({
               valueFormatter: (value: number) => compactMoney.format(value),
             },
           ]}
-          margin={{ left: 0, right: 10, top: 0, bottom: 0 }}
+          margin={{ left: 0, right: 24, top: 0, bottom: 0 }}
           sx={{
             width: "100%",
             "& .MuiChartsGrid-line": {
