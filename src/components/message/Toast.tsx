@@ -9,7 +9,7 @@ const Toast = () => {
 
   return (
     <div
-      className="pointer-events-none fixed right-4 top-4 z-[100] max-w-[min(420px,calc(100vw-2rem))]"
+      className="pointer-events-none fixed right-4 top-[76px] z-[100] max-w-[min(420px,calc(100vw-2rem))]"
       role="status"
       aria-live="polite"
     >

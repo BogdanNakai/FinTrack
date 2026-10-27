@@ -137,7 +137,7 @@ const ExpenseBreakdownCard: React.FC<MyComponentProps> = ({
   };
 
   return (
-    <div className="card mx-auto w-full max-w-[560px] p-4 md:p-6">
+    <div className="card w-full p-4 md:p-6">
       <div className="pb-3">
         <h3 className="text-base font-semibold text-ink md:text-lg">{title}</h3>
         <p className="mt-1 text-xs text-muted md:text-sm">{text}</p>

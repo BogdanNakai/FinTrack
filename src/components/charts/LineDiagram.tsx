@@ -13,6 +13,17 @@ const LineDiagram: React.FC<ILineDiagram> = ({
     series.data.filter((value): value is number => value !== null),
   );
   const maxNumber = values.length > 0 ? Math.max(...values) : 0;
+  const summary = labels
+    .map(
+      (label, index) =>
+        `${label}: ${seriesData
+          .map((series) => {
+            const value = series.data[index];
+            return `${series.label} ${compactMoney.format(value ?? 0)}`;
+          })
+          .join(", ")}`,
+    )
+    .join("; ");
 
   return (
     <div className="card w-full p-4 font-sans md:p-6">
@@ -20,6 +31,9 @@ const LineDiagram: React.FC<ILineDiagram> = ({
         <h3 className="text-base font-semibold text-ink md:text-lg">{title}</h3>
         <p className="pt-0.5 text-xs text-muted">{subtitle}</p>
       </div>
+      <p className="sr-only">
+        {title}. {summary}
+      </p>
       <div className="h-52 md:h-64">
         <LineChart
           grid={{ vertical: false, horizontal: true }}

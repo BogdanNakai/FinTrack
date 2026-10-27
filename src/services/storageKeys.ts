@@ -5,4 +5,5 @@ export const STORAGE_KEYS = {
   BUDGETS: "budgets",
   GOALS: "goals",
   PREFERENCES: "preferences",
+  NOTIFICATIONS_READ: "notificationsRead",
 };
