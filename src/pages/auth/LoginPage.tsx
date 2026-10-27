@@ -1,16 +1,9 @@
 import Login from "@/features/auth/components/Login";
 
-
-const LoginPage = () => {
-  return (
-    <>
-      <main id="main-content" tabIndex={-1}>
-        <section className="min-[768px]:flex overflow-hidden h-full">
-          <Login />
-        </section>
-      </main>
-    </>
-  );
-};
+const LoginPage = () => (
+  <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
+    <Login />
+  </main>
+);
 
 export default LoginPage;

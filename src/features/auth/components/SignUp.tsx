@@ -1,7 +1,6 @@
 import ButtonPrimary from "@/components/buttons/ButtonPrimary";
 import Input from "@/components/form/Input";
 import InputPassword from "@/components/form/InputPassword";
-import ButtonLinkPrimary from "@/components/buttons/ButtonLinkPrimary";
 import type {
   IRegisterFormType,
   TOnSubmitFormRegister,
@@ -9,6 +8,7 @@ import type {
 import { getActiveUser, registerUser } from "@/services/auth";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
+import AuthLayout from "./AuthLayout";
 
 const SignUp = () => {
   const {
@@ -43,88 +43,55 @@ const SignUp = () => {
   }
 
   return (
-    <>
-      <div className="min-[768px]:flex-[0_0_40%]  max-[768px]:h-auto max-[768px]:py-10 max-w-full px-[20px] bg-[linear-gradient(332.9deg,_#185a4d_29.38%,_#4dd0b1_100%)] max-h-[100%] flex items-center gap-[12px] flex-col justify-center">
-        <h2 className="text-4xl text-white text-center">Welcome Back!</h2>
-        <p className="text-[14px] leading-[143%] text-white text-center ">
-          Log in to manage your finances.
-        </p>
-        <div className="flex justify-center w-[160px]">
-          <ButtonLinkPrimary link="/login" textButton="Sign In" />
-        </div>
-      </div>
-      <div className="flex-1">
-        <div className="max-w-[800px] flex justify-center h-full mx-auto px-3.5">
-          <div className="w-full max-w-[500px] gap-[20px] h-[100%] py-14 flex flex-col justify-center">
-            <p className="text-[32px] text-center font-bold text-ink">
-              Create Account
-            </p>
-            <p className="text-center text-sm text-muted">
-              Use your email for registration
-            </p>
-            <div className="flex justify-center">
-              <form
-                className="w-[320px]"
-                noValidate
-                onSubmit={handleSubmit(onSubmit)}
-              >
-                <div className="grid gap-[20px] place-items-center">
-                  <div className="w-full max-w-[300px]">
-                    <Input
-                      name="name"
-                      type="text"
-                      placeholder="Name"
-                      register={register}
-                      errors={errors.name}
-                      autoComplete="name"
-                    />
-                  </div>
-                  <div className="w-full max-w-[300px]">
-                    <Input
-                      name="email"
-                      type="email"
-                      placeholder="Email"
-                      register={register}
-                      errors={errors.email}
-                      autoComplete="email"
-                    />
-                  </div>
-                  <div className="w-full max-w-[300px]">
-                    <InputPassword
-                      name="password"
-                      type="password"
-                      placeholder="Password"
-                      register={register}
-                      errors={errors.password}
-                      autoComplete="new-password"
-                    />
-                  </div>
-                  <div className="w-full max-w-[300px]">
-                    <InputPassword
-                      name="confirmPassword"
-                      type="password"
-                      placeholder="Confirm Password"
-                      register={register}
-                      errors={errors.confirmPassword}
-                      autoComplete="new-password"
-                    />
-                  </div>
-                  <div className="flex justify-center w-[160px]">
-                    <ButtonPrimary
-                      type="submit"
-                      textButton={
-                        isSubmitting ? "Creating account…" : "Create Account"
-                      }
-                      loading={isSubmitting}
-                    />
-                  </div>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
-    </>
+    <AuthLayout
+      title="Create Account"
+      subtitle="Use your email to create your FinTrack account."
+      sideTitle="Welcome Back!"
+      sideText="Already have an account? Log in to keep tracking your finances."
+      sideActionLabel="Sign In"
+      sideActionTo="/login"
+      panelFirst
+    >
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-4">
+        <Input
+          name="name"
+          type="text"
+          placeholder="Name"
+          register={register}
+          errors={errors.name}
+          autoComplete="name"
+        />
+        <Input
+          name="email"
+          type="email"
+          placeholder="Email"
+          register={register}
+          errors={errors.email}
+          autoComplete="email"
+        />
+        <InputPassword
+          name="password"
+          type="password"
+          placeholder="Password"
+          register={register}
+          errors={errors.password}
+          autoComplete="new-password"
+        />
+        <InputPassword
+          name="confirmPassword"
+          type="password"
+          placeholder="Confirm Password"
+          register={register}
+          errors={errors.confirmPassword}
+          autoComplete="new-password"
+        />
+        <ButtonPrimary
+          type="submit"
+          textButton={isSubmitting ? "Creating account…" : "Create Account"}
+          loading={isSubmitting}
+        />
+      </form>
+    </AuthLayout>
   );
 };
 
