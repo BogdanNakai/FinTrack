@@ -23,6 +23,7 @@ const InputPassword = <T extends FieldValues>({
   autoComplete,
 }: IInputPasswordProps<T>) => {
   const outlinedPasswordId = React.useId();
+  const errorId = `${outlinedPasswordId}-error`;
   const [showPassword, setShowPassword] = React.useState(false);
 
   const handleClickShowPassword = () => setShowPassword((show) => !show);
@@ -73,10 +74,15 @@ const InputPassword = <T extends FieldValues>({
           label={placeholder}
           autoComplete={autoComplete}
           size="small"
+          required
           error={Boolean(errors)}
           {...registerProps}
           onChange={onChange}
           slotProps={{
+            htmlInput: {
+              "aria-invalid": Boolean(errors) || undefined,
+              "aria-describedby": errors?.message ? errorId : undefined,
+            },
             input: {
               endAdornment: (
                 <InputAdornment position="end">
@@ -141,7 +147,9 @@ const InputPassword = <T extends FieldValues>({
         />
       </FormControl>
       {errors?.message ? (
-        <span className="text-xs text-[#b91c1c]">{errors.message}</span>
+        <span id={errorId} role="alert" className="text-xs text-[#b91c1c]">
+          {errors.message}
+        </span>
       ) : null}
     </div>
   );

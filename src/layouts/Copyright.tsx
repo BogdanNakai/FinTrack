@@ -8,7 +8,7 @@ const legalLinks = [
 
 const Copyright = () => {
   return (
-    <section className="border-t border-line bg-white">
+    <section data-menu-outside className="border-t border-line bg-white">
       <div className="mx-auto w-full max-w-[1200px] px-4">
         <div className="flex flex-col items-center justify-between gap-2 py-5 text-muted sm:flex-row">
           <p className="text-xs">
@@ -19,7 +19,7 @@ const Copyright = () => {
               <li key={link.to}>
                 <Link
                   to={link.to}
-                  className="block rounded px-3 py-2 text-sm transition duration-200 hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                  className="block rounded px-3 py-2 text-sm transition duration-200 hover:text-brand-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-strong"
                 >
                   {link.label}
                 </Link>

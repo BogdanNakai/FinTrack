@@ -84,7 +84,9 @@ const SelectForm = <T extends FieldValues>({
         )}
       />
       {errors?.message ? (
-        <p className="text-xs text-[#b91c1c]">{errors.message}</p>
+        <p role="alert" className="text-xs text-[#b91c1c]">
+          {errors.message}
+        </p>
       ) : null}
     </FormControl>
   );

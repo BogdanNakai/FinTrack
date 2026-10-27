@@ -28,6 +28,33 @@ const Menu = ({ active }: IMenu) => {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
+  // Keep keyboard focus inside the open overlay by making the rest of the
+  // page unreachable until the menu closes.
+  useEffect(() => {
+    const isOverlay = window.matchMedia("(max-width: 768px)").matches;
+
+    if (!isOpen || !isOverlay) return;
+
+    const outside = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        "[data-menu-outside], main, footer",
+      ),
+    );
+
+    outside.forEach((element) => element.setAttribute("inert", ""));
+    return () => outside.forEach((element) => element.removeAttribute("inert"));
+  }, [isOpen]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 769px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setIsOpen(false);
+    };
+
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
+
   const closeMenu = () => {
     setIsOpen(false);
   };
@@ -49,7 +76,7 @@ const Menu = ({ active }: IMenu) => {
         aria-label={isOpen ? "Close menu" : "Open menu"}
         aria-expanded={isOpen}
         aria-controls="primary-navigation"
-        className="menu__icon icon-menu rounded-lg text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+        className="menu__icon icon-menu rounded-lg text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-strong"
       >
         <span></span>
       </button>

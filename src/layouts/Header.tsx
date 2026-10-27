@@ -13,21 +13,25 @@ const Header: React.FC<IHeader> = ({ active }) => {
         <div className="flex items-center justify-between gap-3 md:gap-5">
           <Link
             to="/dashboard"
+            data-menu-outside
             aria-label="FinTrack dashboard"
-            className="relative z-10 flex-[1_0_auto] max-[768px]:flex-[0_0_auto] rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+            className="relative z-10 flex-[1_0_auto] max-[768px]:flex-[0_0_auto] rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-strong focus-visible:ring-offset-2"
           >
             <div className="h-[43px] max-w-[127px]">
               <img src={logo} alt="FinTrack" className="h-full w-full" />
             </div>
           </Link>
           <Menu active={active} />
-          <div className="relative z-10 order-2 flex items-center gap-[15px] md:order-none">
+          <div
+            data-menu-outside
+            className="relative z-10 order-2 flex items-center gap-[15px] md:order-none"
+          >
             <NotificationBell />
             <Link
               to="/profile"
               aria-label="Profile"
               aria-current={active === "profile" ? "page" : undefined}
-              className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+              className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-strong focus-visible:ring-offset-2"
             >
               {active === "profile" ? (
                 <img src={userActive} alt="" aria-hidden="true" />
@@ -38,7 +42,7 @@ const Header: React.FC<IHeader> = ({ active }) => {
                   viewBox="0 0 24 24"
                   xmlns="http://www.w3.org/2000/svg"
                   aria-hidden="true"
-                  className="fill-[#64748B] transition duration-300 hover:fill-brand"
+                  className="fill-[#64748B] transition duration-300 hover:fill-brand-strong"
                 >
                   <path
                     fillRule="evenodd"

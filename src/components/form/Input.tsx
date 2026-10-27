@@ -24,6 +24,8 @@ const Input = <T extends FieldValues>({
     setValueAs: (value) => (typeof value === "string" ? value.trim() : value),
   });
 
+  const errorId = `${name}-error`;
+
   return (
     <div className="grid gap-1">
       <TextField
@@ -34,10 +36,15 @@ const Input = <T extends FieldValues>({
         variant="outlined"
         size="small"
         fullWidth
+        required
         error={Boolean(errors)}
         {...registerProps}
         onChange={onChange}
         slotProps={{
+          htmlInput: {
+            "aria-invalid": Boolean(errors) || undefined,
+            "aria-describedby": errors?.message ? errorId : undefined,
+          },
           input: {
             startAdornment: (
               <InputAdornment position="start">
@@ -61,7 +68,9 @@ const Input = <T extends FieldValues>({
         }}
       />
       {errors?.message ? (
-        <span className="text-xs text-[#b91c1c]">{errors.message}</span>
+        <span id={errorId} role="alert" className="text-xs text-[#b91c1c]">
+          {errors.message}
+        </span>
       ) : null}
     </div>
   );
