@@ -64,7 +64,7 @@ const ModalAddTrans = () => {
       idUser,
       idRecord: transaction?.idRecord ?? createId("transaction"),
       currency: transaction?.currency ?? preferredCurrency,
-    };
+    };    
 
     try {
       if (isEdit) {

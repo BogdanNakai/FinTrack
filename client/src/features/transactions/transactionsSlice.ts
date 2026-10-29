@@ -40,6 +40,7 @@ export const transactionsSlice = createSlice({
   reducers: {
     addTransaction: (state, action: PayloadAction<ITransactionForm>) => {
       state.transactions.push(action.payload);
+      
     },
     deleteTransaction: (state, action: PayloadAction<string>) => {
       state.transactions = state.transactions.filter(

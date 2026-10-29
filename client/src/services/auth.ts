@@ -51,6 +51,8 @@ const upgradeLegacyUser = async (
   );
 
   saveUsers(users);
+  console.log(password);
+  
 
   return upgradedUser;
 };
