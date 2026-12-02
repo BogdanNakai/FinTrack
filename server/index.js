@@ -1,7 +1,7 @@
 import express from 'express'
 
 const app = express()
-const port = 5173;
+const port = Number(process.env.PORT) || 3000;
 
 async function main() {
 
@@ -9,7 +9,6 @@ async function main() {
 
 	app.get('/transactions', (req, res) => { 
 
-		console.log(req)
 		res.status(200).json({
 			message: 'success'
 		})

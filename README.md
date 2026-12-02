@@ -37,21 +37,42 @@ FinTrack — навчальний React-застосунок для обліку
 - Tailwind CSS і SCSS;
 - Day.js.
 
-## Команди
+## Структура проєкту
+
+- `client/` — React + Vite застосунок;
+- `server/` — демонстраційний Express API (клієнт його не використовує).
+
+## Запуск
 
 ```bash
-npm install
-npm run dev        # запуск dev-сервера
+npm install --prefix client   # один раз, встановлює залежності клієнта
+npm run dev                   # dev-сервер: http://localhost:5173
+```
+
+Усі команди виконуються з кореня репозиторію:
+
+```bash
+npm run dev        # запуск dev-сервера клієнта
 npm run build      # перевірка типів і production-збірка
 npm run typecheck  # лише перевірка типів (tsc -b)
 npm run lint       # ESLint
 npm run preview    # попередній перегляд збірки
 ```
 
-## Структура
+Опційний демо-бекенд (порт 3000):
+
+```bash
+npm run install:all   # встановити залежності client і server
+npm run dev:server    # http://localhost:3000
+```
+
+> Vite займає порт 5173, тому бекенд запускається на 3000, щоб не було конфлікту.
+> Порт можна змінити змінною середовища `PORT`.
+
+## Структура клієнта
 
 ```
-src/
+client/src/
   app/          Redux store та типізовані хуки
   components/   UI-примітиви, форми, модалки, графіки
   constants/    опції фільтрів/форм, кольори категорій, форматери
