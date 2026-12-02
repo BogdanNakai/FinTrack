@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: ["**"]
   pull_request:
 
 jobs:
@@ -34,4 +34,8 @@ jobs:
         run: npm run typecheck
 
       - name: Build
-        run: npm run build
+        run: npm run build > build.log 2>&1
+
+      - name: Show build log on failure
+        if: failure()
+        run: cat build.log >> "$GITHUB_STEP_SUMMARY"
