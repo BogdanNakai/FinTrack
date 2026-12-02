@@ -1,97 +1,121 @@
 # 💰 FinTrack
 
-FinTrack — навчальний React-застосунок для обліку особистих фінансів. Усі дані
-зберігаються локально в `localStorage`, тому застосунок працює без бекенду.
+A personal finance tracker built with **React 19, TypeScript and Vite**. Track
+income and expenses, plan monthly budgets, set savings goals and review reports —
+all stored locally in the browser, with no backend required.
 
-## Можливості
+[![CI](https://github.com/BogdanNakai/FinTrack/actions/workflows/ci.yml/badge.svg)](https://github.com/BogdanNakai/FinTrack/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-- реєстрація, вхід, зміна пароля та відновлення пароля в межах цього браузера;
-- пароли зберігаються як SHA-256-хеш із унікальною сіллю, без plain-text;
-- захищені маршрути та автоматичний редирект для авторизованих користувачів;
-- Dashboard з реальними підсумками за обраний місяць, динамікою до минулого
-  місяця, графіком доходів/витрат і розподілом витрат за категоріями;
-- Transactions: фільтри за датою й типом, сортування, пагінація, додавання,
-  редагування та видалення;
-- Budget: місячні ліміти за категоріями, відстеження витрат і залишку,
-  графік «бюджет vs витрати» та розподіл лімітів;
-- Goals: цілі з прогресом, дедлайнами, фільтрами за періодом і статусом,
-  автоматичним визначенням завершення;
-- Reports: фільтри за періодом і категорією, топ витрат, графіки та експорт CSV;
-- Profile: редагування профілю, зміна пароля, експорт даних у JSON, очищення
-  фінансових даних і збереження налаштувань сповіщень;
-- сповіщення в хедері (перевищення бюджету, завершені цілі, дедлайни);
-- порожні стани, сторінка 404 та error boundary.
+![FinTrack dashboard](docs/screenshots/dashboard.png)
 
-> Авторизація через `localStorage` призначена лише для навчальної демонстрації.
-> Вона не є заміною серверної авторизації.
+## Features
 
-## Технології
+- **Authentication** — sign up, sign in, change and reset password. Passwords are
+  stored as salted SHA-256 hashes, never as plain text.
+- **Dashboard** — monthly totals, month-over-month dynamics, income vs. expense
+  chart and expense breakdown by category.
+- **Transactions** — date and type filters, sorting, pagination, create, edit and
+  delete.
+- **Budgets** — monthly limits per category with spending progress, remaining
+  balance and a budget vs. spending chart.
+- **Goals** — savings goals with progress, deadlines, status filters and
+  automatic completion detection.
+- **Reports** — period and category filters, top expenses, charts and CSV export.
+- **Profile** — edit profile, change password, export data as JSON, clear
+  financial data and manage notification preferences.
+- **Extras** — in-app notifications, empty states, a 404 page, an error boundary
+  and keyboard-accessible UI.
 
-- React 19 і TypeScript;
-- Vite;
-- React Router;
-- Redux Toolkit і React Redux;
-- React Hook Form;
-- Material UI та MUI X Charts;
-- Chart.js і React Chart.js 2;
-- Tailwind CSS і SCSS;
-- Day.js.
+## Tech stack
 
-## Структура проєкту
+| Area | Tools |
+| --- | --- |
+| UI | React 19, TypeScript, Material UI, MUI X Charts, Chart.js, Tailwind CSS, SCSS |
+| State | Redux Toolkit, React Redux, React Context |
+| Forms | React Hook Form |
+| Routing | React Router |
+| Dates & data | Day.js, `localStorage` |
+| Tooling | Vite, ESLint, TypeScript, GitHub Actions |
 
-- `client/` — React + Vite застосунок;
-- `server/` — демонстраційний Express API (клієнт його не використовує).
+## Getting started
 
-## Запуск
+Requirements: **Node.js 22.12+** and npm.
 
 ```bash
-npm install --prefix client   # один раз, встановлює залежності клієнта
-npm run dev                   # dev-сервер: http://localhost:5173
+npm install --prefix client
+npm run dev
 ```
 
-Усі команди виконуються з кореня репозиторію:
+The app starts at <http://localhost:5173>. Create an account on the sign-up page —
+all data is stored in your browser.
+
+### Available scripts
+
+Run them from the repository root:
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite dev server |
+| `npm run build` | Type-check and build for production |
+| `npm run typecheck` | Run `tsc -b` only |
+| `npm run lint` | Run ESLint |
+| `npm run preview` | Preview the production build |
+| `npm run build:vercel` | Build and copy static files into `deploy/` |
+
+## Architecture
+
+```
+client/
+  src/
+    app/          Redux store and typed hooks
+    components/   UI primitives, forms, modals, charts
+    constants/    filter options, category colors, formatters
+    context/      transactions, budgets, goals and modal providers
+    features/     domain slices and feature components
+    hooks/        reusable hooks (pagination, actions, money)
+    layouts/      header, menu, notifications, copyright
+    pages/        route pages
+    routes/       route definitions and protected routes
+    services/     auth, password hashing, localStorage, preferences
+    types/        shared TypeScript types
+    utils/        calculations, dates, export, ids
+```
+
+**Data flow.** Redux Toolkit owns transactions, budgets and goals; Context
+providers expose filtered views and modal state. A store subscriber mirrors the
+Redux state into `localStorage`, so the app works offline and survives reloads.
+
+**Authentication.** This is a front-end demo: users and password hashes live in
+`localStorage`, and hashing uses the Web Crypto API (`crypto.subtle`), which
+requires HTTPS or `localhost`. It is **not** a replacement for server-side
+authentication.
+
+## Deployment
+
+The app is a static SPA and deploys as-is to Vercel:
+
+1. Import the repository at [vercel.com/new](https://vercel.com/new).
+2. Set **Root Directory** to `client`.
+3. Keep the detected **Vite** preset: build `npm run build`, output `dist`.
+4. Deploy.
+
+`client/vercel.json` contains the SPA rewrite required by `BrowserRouter`, so
+deep links such as `/transactions` work after a page refresh.
+
+For a manual static export, run `npm run build:vercel` and deploy the generated
+`deploy/` folder with `npx vercel deploy ./deploy --prod`.
+
+## Quality checks
 
 ```bash
-npm run dev        # запуск dev-сервера клієнта
-npm run build      # перевірка типів і production-збірка
-npm run typecheck  # лише перевірка типів (tsc -b)
-npm run lint       # ESLint
-npm run preview    # попередній перегляд збірки
+npm run lint
+npm run typecheck
+npm run build
 ```
 
-Опційний демо-бекенд (порт 3000):
+CI runs the same checks on every push and pull request via GitHub Actions.
 
-```bash
-npm run install:all   # встановити залежності client і server
-npm run dev:server    # http://localhost:3000
-```
+## License
 
-> Vite займає порт 5173, тому бекенд запускається на 3000, щоб не було конфлікту.
-> Порт можна змінити змінною середовища `PORT`.
-
-## Деплой на Vercel
-
-```bash
-npm run build:vercel              # збирає клієнт і створює deploy/ зі статикою
-npx vercel deploy ./deploy --prod # перший раз запитає логін Vercel
-```
-
-Команда `build:vercel` кладе в `deploy/` готові файли та `vercel.json` з
-SPA-rewrite, потрібним для `BrowserRouter`. Папка `deploy/` не комітиться в git.
-
-## Структура клієнта
-
-```
-client/src/
-  app/          Redux store та типізовані хуки
-  components/   UI-примітиви, форми, модалки, графіки
-  constants/    опції фільтрів/форм, кольори категорій, форматери
-  context/      провайдери транзакцій, бюджетів, цілей і модалок
-  features/     слайси та компоненти за доменами
-  hooks/        використовувані хуки (пагінація, actions)
-  layouts/      header, menu, copyright, сповіщення
-  pages/        сторінки маршрутів
-  services/     auth, password hashing, localStorage, preferences
-  types/        спільні типи
-  utils/        розрахунки, дати, експорт, id
-```
+[MIT](LICENSE)
