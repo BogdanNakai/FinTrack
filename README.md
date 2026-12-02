@@ -69,6 +69,16 @@ npm run dev:server    # http://localhost:3000
 > Vite займає порт 5173, тому бекенд запускається на 3000, щоб не було конфлікту.
 > Порт можна змінити змінною середовища `PORT`.
 
+## Деплой на Vercel
+
+```bash
+npm run build:vercel              # збирає клієнт і створює deploy/ зі статикою
+npx vercel deploy ./deploy --prod # перший раз запитає логін Vercel
+```
+
+Команда `build:vercel` кладе в `deploy/` готові файли та `vercel.json` з
+SPA-rewrite, потрібним для `BrowserRouter`. Папка `deploy/` не комітиться в git.
+
 ## Структура клієнта
 
 ```

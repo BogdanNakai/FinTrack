@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "npm --prefix client run dev",
     "build": "npm --prefix client run build",
+    "build:vercel": "npm --prefix client run build && node scripts/prepare-vercel.mjs",
     "typecheck": "npm --prefix client run typecheck",
     "lint": "npm --prefix client run lint",
     "preview": "npm --prefix client run preview",
