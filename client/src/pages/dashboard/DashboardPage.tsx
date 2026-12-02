@@ -52,7 +52,7 @@ const DashboardPage = () => {
         title="Overview"
         subtitle={`Your finances for ${getMonthLabel(month)}`}
         actions={
-          <div className="w-[160px] max-w-full">
+          <div className="w-[190px] max-w-full">
             <InputMonth
               value={month}
               onChange={(value) =>

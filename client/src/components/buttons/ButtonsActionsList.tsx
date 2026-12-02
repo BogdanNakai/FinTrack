@@ -29,7 +29,13 @@ const getPageItems = (currentPage: number, quantityCount: number): TPageItem[] =
 };
 
 const baseButton =
-  "flex h-11 min-w-11 items-center justify-center rounded-lg border border-line bg-white px-3 text-sm font-medium text-ink transition duration-150 hover:bg-brand-strong hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-strong focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white disabled:hover:text-ink";
+  "flex h-11 min-w-11 items-center justify-center rounded-lg border border-line px-3 text-sm font-medium transition duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-strong focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
+
+const idleButton =
+  "bg-white text-ink hover:bg-brand-strong hover:text-white disabled:hover:bg-white disabled:hover:text-ink";
+
+const activeButton =
+  "border-brand-strong bg-brand-strong text-white hover:bg-brand-strong";
 
 const ButtonsActionsList = ({
   quantityCount,
@@ -49,7 +55,7 @@ const ButtonsActionsList = ({
         type="button"
         disabled={currentPage <= 1}
         onClick={() => onPageChange(Math.max(1, currentPage - 1))}
-        className={baseButton}
+        className={`${baseButton} ${idleButton}`}
       >
         Prev
       </button>
@@ -62,9 +68,7 @@ const ButtonsActionsList = ({
             aria-label={`Page ${item}`}
             onClick={() => onPageChange(item)}
             className={`${baseButton} ${
-              item === currentPage
-                ? "border-brand-strong bg-brand-strong text-white hover:bg-brand-strong"
-                : ""
+              item === currentPage ? activeButton : idleButton
             }`}
           >
             {item}
@@ -85,7 +89,7 @@ const ButtonsActionsList = ({
         onClick={() =>
           onPageChange(Math.min(quantityCount, currentPage + 1))
         }
-        className={baseButton}
+        className={`${baseButton} ${idleButton}`}
       >
         Next
       </button>
