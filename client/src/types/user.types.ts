@@ -4,8 +4,6 @@ export interface IUser {
   email: string;
   passwordHash?: string;
   passwordSalt?: string;
-  /** Legacy plain-text password kept only to migrate old demo accounts. */
-  password?: string;
 }
 
 export interface IUserPreferences {

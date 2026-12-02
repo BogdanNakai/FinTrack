@@ -32,31 +32,6 @@ export const getActiveUser = (): IUser | null => {
 
 const normalizeEmail = (email: string) => email.trim().toLowerCase();
 
-const isLegacyUser = (user: IUser) =>
-  !user.passwordHash && Boolean(user.password);
-
-const upgradeLegacyUser = async (
-  user: IUser,
-  password: string,
-): Promise<IUser> => {
-  const passwordRecord = await createPasswordRecord(password);
-  const upgradedUser: IUser = {
-    id: user.id,
-    name: user.name,
-    email: user.email,
-    ...passwordRecord,
-  };
-  const users = getUsers().map((item) =>
-    item.id === user.id ? upgradedUser : item,
-  );
-
-  saveUsers(users);
-  console.log(password);
-  
-
-  return upgradedUser;
-};
-
 export const registerUser = async (data: {
   name: string;
   email: string;
@@ -104,17 +79,7 @@ export const loginUser = async (
     return { ok: false, field: "email", message: "User not found" };
   }
 
-  let authenticatedUser = user;
-
-  if (isLegacyUser(user)) {
-    if (user.password !== password) {
-      return { ok: false, field: "password", message: "Incorrect password" };
-    }
-
-    if (isPasswordHashingAvailable()) {
-      authenticatedUser = await upgradeLegacyUser(user, password);
-    }
-  } else if (
+  if (
     !isPasswordHashingAvailable() ||
     !user.passwordHash ||
     !user.passwordSalt ||
@@ -129,10 +94,10 @@ export const loginUser = async (
     };
   }
 
-  setStorage(ACTIVE_USER_ID, authenticatedUser.id);
+  setStorage(ACTIVE_USER_ID, user.id);
   emitAuthChange();
 
-  return { ok: true, user: authenticatedUser };
+  return { ok: true, user };
 };
 
 export const resetUserPassword = async (
@@ -181,17 +146,15 @@ export const changeUserPassword = async (
     return { ok: false, field: "password", message: "User not found" };
   }
 
-  const passwordMatches = isLegacyUser(user)
-    ? user.password === currentPassword
-    : Boolean(
-        user.passwordHash &&
-          user.passwordSalt &&
-          (await verifyPassword(
-            currentPassword,
-            user.passwordHash,
-            user.passwordSalt,
-          )),
-      );
+  const passwordMatches = Boolean(
+    user.passwordHash &&
+      user.passwordSalt &&
+      (await verifyPassword(
+        currentPassword,
+        user.passwordHash,
+        user.passwordSalt,
+      )),
+  );
 
   if (!passwordMatches) {
     return {
