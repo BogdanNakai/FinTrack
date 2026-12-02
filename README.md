@@ -96,12 +96,15 @@ authentication.
 The app is a static SPA and deploys as-is to Vercel:
 
 1. Import the repository at [vercel.com/new](https://vercel.com/new).
-2. Set **Root Directory** to `client`.
-3. Keep the detected **Vite** preset: build `npm run build`, output `dist`.
-4. Deploy.
+2. Keep the default project root — the root `vercel.json` installs the
+   `client` dependencies, runs the build and serves `client/dist`.
+3. Deploy.
 
-`client/vercel.json` contains the SPA rewrite required by `BrowserRouter`, so
-deep links such as `/transactions` work after a page refresh.
+Alternatively, set **Root Directory** to `client` and use the detected **Vite**
+preset (build `npm run build`, output `dist`).
+
+Both `vercel.json` files contain the SPA rewrite required by `BrowserRouter`,
+so deep links such as `/transactions` work after a page refresh.
 
 For a manual static export, run `npm run build:vercel` and deploy the generated
 `deploy/` folder with `npx vercel deploy ./deploy --prod`.
