@@ -9,8 +9,6 @@
     "build:vercel": "npm --prefix client run build && node scripts/prepare-vercel.mjs",
     "typecheck": "npm --prefix client run typecheck",
     "lint": "npm --prefix client run lint",
-    "preview": "npm --prefix client run preview",
-    "dev:server": "npm --prefix server run dev",
-    "install:all": "npm --prefix client install && npm --prefix server install"
+    "preview": "npm --prefix client run preview"
   }
 }
