@@ -38,4 +38,8 @@ jobs:
 
       - name: Show build log on failure
         if: failure()
-        run: cat build.log >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "### Build log (last 60 lines)"
+          tail -60 build.log
+          message=$(tail -60 build.log | sed 's/%/%25/g; s/\r//g' | awk '{printf "%s%%0A", $0}')
+          echo "::error title=Build failed::$message"
