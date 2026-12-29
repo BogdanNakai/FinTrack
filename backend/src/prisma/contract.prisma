@@ -1,0 +1,108 @@
+// use prisma-8
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+enum Category {
+  SAVINGS_ACCOUNT
+  HEALTH_FITNESS
+  BILLS_UTILITIES
+  FREELANCE
+  INVESTMENT
+  SHOPPING
+  TRANSPORT
+  SALARY
+  FOOD_DINING
+  ENTERTAINMENT
+  EDUCATION
+  OTHERS
+}
+
+enum Currency {
+  UAH
+  USD
+  EUR
+  GBP
+  PLN
+}
+
+enum GoalPeriod {
+  WEEKLY
+  MONTHLY
+  QUARTERLY
+  YEARLY
+}
+
+model User {
+  id              Int                @id @default(autoincrement())
+  email           String             @unique
+  username        String             @unique
+  password        String
+
+  transactions    Transaction[]
+  budgets         Budget[]
+  goals           Goal[]
+
+  defaultCurrency Currency           @default(UAH)
+
+  createdAt       DateTime           @default(now()) @onCreate(now())
+  updatedAt       temporal.UpdatedAt
+}
+
+model Transaction {
+  id          Int                     @id @default(autoincrement())
+  amount      NumericBigNumber(12, 2)
+  currency    Currency                @default(UAH)
+
+  type        TransactionType
+  category    Category
+  description String?
+  date        DateTime
+
+  userId      Int
+  user        User                    @relation(fields: [userId], references: [id])
+
+  createdAt   DateTime                @default(now()) @onCreate(now())
+  updatedAt   temporal.UpdatedAt
+}
+
+model Budget {
+  id        Int                     @id @default(autoincrement())
+  name      String
+  amount    NumericBigNumber(12, 2)
+  currency  Currency                @default(UAH)
+  category  Category
+  month     Int
+  year      Int
+
+  userId    Int
+  user      User                    @relation(fields: [userId], references: [id])
+
+  createdAt DateTime                @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+
+  @@unique([userId, category, month, year])
+}
+
+model Goal {
+  id            Int                     @id @default(autoincrement())
+  title         String
+  targetAmount  NumericBigNumber(12, 2)
+  currentAmount NumericBigNumber(12, 2) @default(0)
+  currency      Currency                @default(UAH)
+  period        GoalPeriod
+  startDate     DateTime
+  endDate       DateTime
+
+  userId        Int
+  user          User                    @relation(fields: [userId], references: [id])
+
+  createdAt     DateTime                @default(now()) @onCreate(now())
+  updatedAt     temporal.UpdatedAt
+}
