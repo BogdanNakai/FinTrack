@@ -1300,11 +1300,6 @@
                   "columns": [
                     "email"
                   ]
-                },
-                {
-                  "columns": [
-                    "username"
-                  ]
                 }
               ]
             }
@@ -1359,7 +1354,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "cd8276938576b6ca3b75831778d6f0095a91661df00e9ed7ac19438788556881"
+    "storageHash": "032d78c52f50f2201ef4ce3c7aca06a9d87b610e3821486303bb32f124165f2d"
   },
   "execution": {
     "executionHash": "ede1082e24733c7adeadb70187ae44982d397b7e49bee3f0063809fe98fc4461",
