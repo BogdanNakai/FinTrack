@@ -1,9 +1,9 @@
 import { Request, Response } from "express";
-import { AthService } from "./auth.service.js";
+import { AuthService } from "./auth.service.js";
 
-const athService = new AthService();
+const authService = new AuthService();
 
 export async function register(req: Request, res: Response) {
-  const user = await athService.registerUser(req.body);
+  const user = await authService.registerUser(req.body);
   res.status(201).json(user);
 }

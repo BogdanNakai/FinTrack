@@ -1,19 +1,52 @@
-import bcrypt from "bcrypt";
-import { AppError, isErrnoException } from "../../shared/errors.js";
+import { db } from "../../prisma/db.js";
+import { ConflictError } from "../../shared/errors.js";
+import { Password } from "../../shared/tookit.js";
 
-export class AthService {
-  async registerUser({ data }: any) {
-    const passwordHash = bcrypt.hash(data.password, 12);
-    const { name, email, password } = data;
+interface IRegisterUser {
+  name: string;
+  email: string;
+  password: string;
+}
+
+export interface PublicUser {
+  id: number;
+  email: string;
+  username: string;
+}
+
+export class AuthService {
+  #db = db.orm.public.User;
+
+  async registerUser({
+    name,
+    email,
+    password,
+  }: IRegisterUser): Promise<PublicUser> {
+    if (await this.#db.where({ email }).first()) {
+      throw this.#emailTaken();
+    }
+
+    const passwordHash = await Password.hash(password);
 
     try {
-      console.log({ name, email, password, passwordHash });
+      const user = await this.#db.create({
+        email,
+        username: name,
+        password: passwordHash,
+      });
+
+      return { id: user.id, email: user.email, username: user.username };
     } catch (error) {
-      // 23505: такий email уже є (колонка email має бути UNIQUE)
-      if (isErrnoException(error) && error.code === "23505") {
-        throw new AppError("Email уже зареєстрований", 409);
+      if ((error as { sqlState?: string }).sqlState === "23505") {
+        throw this.#emailTaken();
       }
       throw error;
     }
+  }
+
+  #emailTaken() {
+    return new ConflictError("Email is already registered", {
+      email: ["Email is already registered"],
+    });
   }
 }

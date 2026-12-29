@@ -1,9 +1,21 @@
+import { ErrorRequestHandler } from "express";
+
+export const errorHandler: ErrorRequestHandler = (error, req, res, next) => {
+  const status = error.status || 500;
+  if (status >= 500) console.error(error);
+
+  res.status(status).json({
+    error: status >= 500 ? "Помилка сервера" : error.message,
+    fields: error.fields,
+  });
+};
 
 // ---------- Errors ----------
 export class AppError extends Error {
   constructor(
     message: string,
     public status = 500,
+    public fields?: Record<string, string[] | undefined>,
   ) {
     super(message);
     this.name = new.target.name;
@@ -30,8 +42,9 @@ export class NotFoundError extends AppError {
   }
 }
 export class ConflictError extends AppError {
-  constructor(message = "Уже існує") {
-    super(message, 409);
+  constructor(message: string, fields?: Record<string, string[] | undefined>) {
+    super(message, 409, fields);
+    this.name = new.target.name;
   }
 }
 
